@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bi-HAM integrates terrain-conditioned modular computation and bilateral equivariance for efficient general-terrain humanoid locomotion. Under review at IJRR, with Unitree G1 demonstrations and simulation results.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bi-HAM · Bilaterally Equivariant and Modular Architecture for Learning General-Terrain Humanoid Locomotion">
+  <meta property="og:description" content="One humanoid policy across heterogeneous terrain constraints. Explore Unitree G1 demonstrations, modular computation, and bilateral skill transfer.">
+  <meta name="twitter:card" content="summary">
+  <meta name="citation_title" content="Bilaterally Equivariant and Modular Architecture for Learning General-Terrain Humanoid Locomotion">
+  <meta name="citation_author" content="Jamie Cho">
+  <meta name="citation_author_institution" content="KAIST">
+  <meta name="citation_author" content="Dongjae Moon">
+  <meta name="citation_author_institution" content="Seoul National University">
+  <meta name="citation_author" content="Beomjoon Kim">
+  <meta name="citation_author_institution" content="KAIST">
+  <meta name="theme-color" content="#ffffff">
+  <title>Bi-HAM · General-Terrain Humanoid Locomotion</title>
+  <link rel="icon" href="assets/web/images/mark.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+  <script type="module" src="assets/web/demo/launch.js" data-assets="assets/web/demo/assets.json"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#course">Skip to the demonstration</a>
+  <main>
+    <header id="overview" class="paper-heading">
+      <p class="method-name"><span>Bi</span><span class="hyphen">-</span>HAM</p>
+      <h1>Bilaterally Equivariant and Modular Architecture <span class="title-last">for Learning <span class="keep">General-Terrain</span> Humanoid Locomotion</span></h1>
+      <p class="authors" aria-label="Authors in manuscript order">
+        <span class="author">Jamie Cho<sup>1</sup></span>
+        <span class="author">Dongjae Moon<sup>2</sup></span>
+        <span class="author">Beomjoon Kim<sup>1,*</sup></span>
+      </p>
+      <p class="affiliations"><span><sup>1</sup> KAIST</span><span><sup>2</sup> Seoul National University</span></p>
+      <p class="author-note">* Corresponding author</p>
+      <p class="venue">Under review at The International Journal of Robotics Research (IJRR)</p>
+      <!-- Resource URLs: replace each 404.html#... href with the real URL when ready. -->
+      <nav class="resource-links" aria-label="Research resources">
+        <a class="resource-link" data-resource="paper" href="404.html#paper" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm0 0v6h6M8 13h8M8 17h6"/></svg>
+          <span>Paper</span>
+        </a>
+        <a class="resource-link" data-resource="arxiv" href="404.html#arxiv" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 4 12 16M18 4l-5 7m-2 2-5 7"/></svg>
+          <span>arXiv</span>
+        </a>
+        <a class="resource-link" data-resource="code" href="404.html#code" target="_blank" rel="noopener noreferrer">
+          <svg class="resource-github" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.09.67-3.74-1.31-3.74-1.31-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.7 1.15 1.7 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.7-1.49-2.47-.28-5.06-1.23-5.06-5.49 0-1.21.43-2.2 1.14-2.98-.12-.28-.49-1.41.11-2.94 0 0 .93-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.6 1.53.23 2.66.11 2.94.71.78 1.14 1.77 1.14 2.98 0 4.27-2.6 5.21-5.08 5.49.4.35.75 1.02.75 2.06V22c0 .3.2.64.77.53A11.1 11.1 0 0 0 12 .9Z"/></svg>
+          <span>Code</span>
+        </a>
+      </nav>
+      <nav aria-label="On this page" class="paper-nav">
+        <a href="#experiments">Real-world trials</a>
+        <a href="#simulation">Simulation</a>
+        <a href="#demo">Live demo</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#transfer">Skill transfer</a>
+        <a href="#citation">BibTeX</a>
+      </nav>
+    </header>
+
+    <section id="course" class="course-section wide" aria-label="Chained-course traversal">
+      <figure class="lead-film">
+        <video id="course-video" src="assets/web/videos/course.mp4" poster="assets/web/posters/course.webp"
+               width="2330" height="616" controls muted loop playsinline preload="none" data-feature
+               aria-label="Unitree G1 traversing the full eight-obstacle course" aria-describedby="course-caption"></video>
+        <figcaption id="course-caption"><strong>Chained-course traversal.</strong> The same Unitree G1 controller navigates both lanes, from the stairs to the doorway.</figcaption>
+      </figure>
+      <div class="course-chapters" hidden>
+        <p id="chapter-label">Jump to terrain</p>
+        <div class="chapter-list" role="group" aria-labelledby="chapter-label">
+          <button type="button" data-seek="4" aria-controls="course-video">Stairs <span>0:04</span></button>
+          <button type="button" data-seek="12" aria-controls="course-video">Stepping stones <span>0:12</span></button>
+          <button type="button" data-seek="19" aria-controls="course-video">Holes <span>0:19</span></button>
+          <button type="button" data-seek="30" aria-controls="course-video">Downslope <span>0:30</span></button>
+          <button type="button" data-seek="44" aria-controls="course-video">Limbo <span>0:44</span></button>
+          <button type="button" data-seek="52" aria-controls="course-video">Hurdles <span>0:52</span></button>
+          <button type="button" data-seek="60" aria-controls="course-video">Pillars <span>1:00</span></button>
+          <button type="button" data-seek="70" aria-controls="course-video">Doorway <span>1:10</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="experiments" class="section hardware">
+      <div class="measure">
+        <h2>Real-world terrain trials</h2>
+        <p class="intro">The same deployed policy adjusts foot placement on sparse supports, raises its feet over obstacles, and lowers its body when overhead clearance is limited.</p>
+      </div>
+      <figure class="hardware-film content">
+        <video src="assets/web/videos/isolated-trials.mp4" poster="assets/web/posters/isolated-trials.webp"
+               width="1920" height="1080" controls muted loop playsinline preload="none" loading="lazy" data-feature
+               aria-label="Eight individual Unitree G1 trials shown side by side" aria-describedby="trial-counts"></video>
+        <figcaption id="trial-counts">The G1 completed <strong>73 of 80 isolated-terrain trials (91.25%)</strong>, with ten trials per terrain, and <strong>all five chained-course trials</strong>. Stepping stones had the fewest completions, with seven of ten. Foot placement and obstacle clearance remained sources of failure.</figcaption>
+      </figure>
+      <details class="setups content">
+        <summary>Course sequence and physical test setups</summary>
+        <figure class="paper-figure pose-sequence">
+          <a class="figure-link" href="assets/web/images/course-sequence.webp" data-figure="G1 course sequence">
+            <img src="assets/web/images/course-sequence.webp" loading="lazy" width="2341" height="643" alt="Eight overlaid poses on the physical course. The G1 ascends stairs, crosses stepping stones and a hole, descends a slope, then passes a low bar, hurdles, pillars, and a doorway.">
+            <span class="expand-icon" aria-hidden="true"></span>
+          </a>
+          <figcaption>Successive G1 poses on the chained course. The individual physical test setups are shown below.</figcaption>
+        </figure>
+        <div class="setup-grid">
+          <figure>
+            <img loading="lazy" src="assets/web/images/setup-stairs.webp" alt="Wooden staircase">
+            <figcaption>Stairs</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" src="assets/web/images/setup-stepping-stones.webp" alt="Separated wooden footholds">
+            <figcaption>Stepping stones</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" src="assets/web/images/setup-holes.webp" alt="Round hole cut into a wooden platform">
+            <figcaption>Holes</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" src="assets/web/images/setup-downslope.webp" alt="Inclined wooden ramp">
+            <figcaption>Downslope</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" src="assets/web/images/setup-limbo.webp" alt="Low horizontal bar above the path">
+            <figcaption>Limbo</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" src="assets/web/images/setup-hurdles.webp" alt="Two low obstacles across the path">
+            <figcaption>Hurdles</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" src="assets/web/images/setup-pillars.webp" alt="Vertical posts with a narrow opening">
+            <figcaption>Pillars</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" src="assets/web/images/setup-doorway.webp" alt="Doorframe with a raised threshold">
+            <figcaption>Doorway</figcaption>
+          </figure>
+        </div>
+      </details>
+    </section>
+
+    <section id="abstract" class="section abstract">
+      <div class="measure">
+        <h2>Abstract</h2>
+        <p>General-terrain humanoid locomotion requires coordinated control to accommodate diverse terrain constraints, such as elevation changes, obstacles, and overhead clearances. When learning behaviors that satisfy such diverse conditions, two challenges arise: first, conflicting control constraints across terrains can hinder optimization and potentially yield suboptimal behavior; second, the bilateral morphology of humanoids creates redundancy in skill acquisition, as behaviors for contralateral limbs may need to be learned independently despite their underlying symmetry.</p>
+        <p>We present <strong>Bi-HAM</strong>, a modular architecture that integrates terrain-conditioned network adaptation with bilateral equivariance. A geometry-conditioned router composes layerwise network parameters from learned modules, facilitating parameter reuse across related behaviors and specialization to distinct terrain constraints. We enforce bilateral equivariance by sharing block-level modules across contralateral components and ensuring that routing predictions compose the modules consistently under reflection. To facilitate training, we additionally develop a procedural terrain generator that combines geometric factors into diverse terrain configurations.</p>
+        <p>The resulting framework accelerates skill acquisition across a broad range of terrains, with Bi-HAM surpassing the terrain-traversal proficiency of monolithic architectural baselines using only a third of training interactions. In real-world validation experiments on a G1 humanoid platform, the deployed policy succeeds in 73 of 80 isolated-terrain trials (91.25%) across eight terrain categories and five chained-course trials.</p>
+      </div>
+    </section>
+
+    <section id="method" class="section">
+      <div class="content">
+        <h2>Method</h2>
+        <p class="intro">Terrain geometry determines which modules contribute to the next action. Bilateral sharing lets the same modules serve a maneuver and its mirror image.</p>
+      </div>
+      <div class="wide">
+        <figure class="paper-figure">
+          <a class="figure-link" href="assets/web/images/architecture.webp" data-figure="Bi-HAM architecture"><img src="assets/web/images/architecture.webp" loading="lazy" width="2906" height="1338" alt="Blue left and orange right observation streams feed a bilateral inference layer. A purple equivariant router controls shared A and B banks, biases, and gates. Each side applies activation and layer normalization before gating."><span class="expand-icon" aria-hidden="true"></span></a>
+          <figcaption><strong>Bilateral inference.</strong> The actor and critic share a router and maintain separate module banks. Each network combines its banks differently for the two sides when the terrain is asymmetric.</figcaption>
+        </figure>
+      </div>
+      <div class="content method-notes">
+        <div>
+          <h3>Terrain-conditioned computation</h3>
+          <p>The router uses terrain and command context to weight modules at each layer. Related behaviors can draw on the same modules, while different geometric constraints can favor different combinations.</p>
+        </div>
+        <div>
+          <h3>Bilateral equivariance</h3>
+          <p>Left and right streams share banks for same-side and cross-side connections. With canonical observations, reflection exchanges their coefficients, biases, and gates. This preserves the reflection correspondence of the teacher’s action mean.</p>
+        </div>
+      </div>
+      <div class="measure deployment">
+        <h3>From simulation to hardware</h3>
+        <p>We train the teacher with PPO, using privileged terrain observations, then fine-tune it to reduce actuator loading and abrupt actions. DAgger transfers the teacher’s actions to the student. On the robot, onboard LiDAR provides localization in a point-cloud map built offline. The student receives a local map crop and follows waypoint velocity commands.</p>
+      </div>
+    </section>
+
+    <section id="terrain" class="section ruled">
+      <div class="measure">
+        <h2>Compositional terrain generation</h2>
+        <p class="intro">A support profile can contain elevation changes, missing footholds, or ground obstacles. Adding overhead, frontal, and lateral constraints produces combinations such as stairs between walls or holes on a slope.</p>
+      </div>
+      <div class="content">
+        <div class="terrain-strip">
+          <figure>
+            <img src="assets/web/images/terrain-stones.webp" loading="lazy" width="480" height="340" alt="Separated stepping stones arranged on a radial support profile">
+            <figcaption>Stepping stones</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/web/images/terrain-bars.webp" loading="lazy" width="480" height="340" alt="Concentric overhead bars above a support surface">
+            <figcaption>Overhead bars</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/web/images/terrain-slope-hole.webp" loading="lazy" width="480" height="340" alt="A sloped support surface containing holes">
+            <figcaption>Slope with holes</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/web/images/terrain-stair-wall.webp" loading="lazy" width="480" height="340" alt="Raised stair profiles combined with vertical side walls">
+            <figcaption>Stairs with walls</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="content procedure">
+        <figure class="paper-figure">
+          <a class="figure-link" href="assets/web/images/generator.webp" data-figure="Compositional terrain generation"><img src="assets/web/images/generator.webp" loading="lazy" width="2897" height="1282" alt="Three stages select geometric subtypes, sample a joint instance at a curriculum percentile, and compose the meshes under shared layout and clearance rules."><span class="expand-icon" aria-hidden="true"></span></a>
+          <figcaption>Elevation changes, missing support, and ground obstacles form the base geometry. Additional placements constrain overhead and lateral clearance.</figcaption>
+        </figure>
+        <p class="figure-note">The sampler draws the active geometric parameters, ranks candidates by difficulty, and selects a terrain near the requested curriculum percentile.</p>
+      </div>
+    </section>
+
+    <section id="simulation" class="section film-collection">
+      <div class="measure">
+        <h2>Simulated terrain traversal</h2>
+        <p class="intro">These simulator rollouts isolate the geometric constraint in each of the eight evaluation domains.</p>
+      </div>
+      <div class="wide">
+        <div class="clip-grid">
+          <figure>
+            <div class="player">
+              <video src="assets/web/videos/stairs.mp4" poster="assets/web/posters/stairs.webp" width="1920" height="1080" controls muted loop playsinline preload="none" loading="lazy" aria-label="Simulated stair ascent"></video>
+            </div>
+            <figcaption><strong>Stairs</strong>Lift each foot onto a higher tread.</figcaption>
+          </figure>
+          <figure>
+            <div class="player">
+              <video src="assets/web/videos/stepping-stones.mp4" poster="assets/web/posters/stepping-stones.webp" width="1920" height="1080" controls muted loop playsinline preload="none" loading="lazy" aria-label="Simulated stepping-stone traversal"></video>
+            </div>
+            <figcaption><strong>Stepping stones</strong>Place each foot on a discrete support.</figcaption>
+          </figure>
+          <figure>
+            <div class="player">
+              <video src="assets/web/videos/holes.mp4" poster="assets/web/posters/holes.webp" width="1920" height="1080" controls muted loop playsinline preload="none" loading="lazy" aria-label="Simulated walking on a platform with holes"></video>
+            </div>
+            <figcaption><strong>Holes</strong>Find support around the openings.</figcaption>
+          </figure>
+          <figure>
+            <div class="player">
+              <video src="assets/web/videos/downslope.mp4" poster="assets/web/posters/downslope.webp" width="1920" height="1080" controls muted loop playsinline preload="none" loading="lazy" aria-label="Simulated descent on a slope"></video>
+            </div>
+            <figcaption><strong>Downslope</strong>Maintain balance during descent.</figcaption>
+          </figure>
+          <figure>
+            <div class="player">
+              <video src="assets/web/videos/limbo.mp4" poster="assets/web/posters/limbo.webp" width="1920" height="1080" controls muted loop playsinline preload="none" loading="lazy" aria-label="Simulated passage under a low bar"></video>
+            </div>
+            <figcaption><strong>Limbo</strong>Lower the body beneath the bar.</figcaption>
+          </figure>
+          <figure>
+            <div class="player">
+              <video src="assets/web/videos/hurdles.mp4" poster="assets/web/posters/hurdles.webp" width="1920" height="1080" controls muted loop playsinline preload="none" loading="lazy" aria-label="Simulated hurdle traversal"></video>
+            </div>
+            <figcaption><strong>Hurdles</strong>Raise the swing foot over an obstacle.</figcaption>
+          </figure>
+          <figure>
+            <div class="player">
+              <video src="assets/web/videos/pillars.mp4" poster="assets/web/posters/pillars.webp" width="1920" height="1080" controls muted loop playsinline preload="none" loading="lazy" aria-label="Simulated traversal between pillars"></video>
+            </div>
+            <figcaption><strong>Pillars</strong>Fit the body between vertical posts.</figcaption>
+          </figure>
+          <figure>
+            <div class="player">
+              <video src="assets/web/videos/doorway.mp4" poster="assets/web/posters/doorway.webp" width="1920" height="1080" controls muted loop playsinline preload="none" loading="lazy" aria-label="Simulated traversal through a doorway"></video>
+            </div>
+            <figcaption><strong>Doorway</strong>Clear the threshold and frame together.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo" class="section ruled live-section" aria-labelledby="demo-title">
+      <div class="measure">
+        <p class="section-kicker">Try the deployed policy</p>
+        <h2 id="demo-title">You give the command.<br>The policy finds the motion.</h2>
+        <p class="intro">Drive the G1 through a complete course or explore each terrain on its own. Bi-HAM observes the local terrain and controls all 29 joints as MuJoCo simulates each step.</p>
+      </div>
+      <div class="live-demo wide" data-live-demo data-demo-state="idle">
+        <div class="live-demo-toolbar">
+          <span class="demo-policy-label"><span aria-hidden="true"></span>Bi-HAM</span>
+          <div class="live-demo-actions" data-demo-tools hidden>
+            <label for="demo-scene">Terrain</label>
+            <select id="demo-scene" data-demo-scene aria-label="Simulation terrain"></select>
+            <button type="button" data-demo-play>Pause</button>
+            <button type="button" data-demo-reset>Reset <kbd>R</kbd></button>
+          </div>
+          <span class="demo-runtime-label">Live policy + physics</span>
+        </div>
+        <div class="live-demo-stage">
+          <canvas tabindex="0" aria-label="Interactive G1 simulation. Click here, then hold W A S D to move, Q or E to turn, R to reset, and Space to pause." aria-describedby="demo-instructions"></canvas>
+          <div class="demo-launch-cover" data-demo-cover>
+            <img src="assets/web/demo/preview.jpg" width="1342" height="592" alt="The interactive course with eight connected terrain types" data-demo-preview>
+            <div class="demo-launch-content">
+              <span class="demo-launch-eyebrow">In your browser</span>
+              <button type="button" class="demo-launch" data-demo-launch><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6Z"/></svg>Launch interactive demo</button>
+              <p data-demo-loading>First launch downloads about 65 MB. A desktop browser is recommended.</p>
+            </div>
+          </div>
+          <p class="demo-notice" data-demo-notice role="status" hidden></p>
+          <div class="demo-view-actions" data-demo-view-tools hidden>
+            <button type="button" data-demo-overview aria-label="View the whole course" title="View the whole course" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2Zm6-2v16m6-14v16"/></svg></button>
+            <button type="button" data-demo-camera aria-label="Recenter the camera" title="Recenter camera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M8 12h8m-4-4v8"/></svg></button>
+            <button type="button" data-demo-fullscreen aria-label="Toggle full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button>
+          </div>
+          <div class="demo-telemetry" data-demo-view-tools hidden><span>SIM <b data-demo-time>0.0 s</b></span><span>POLICY <b data-demo-inference>— ms</b></span></div>
+        </div>
+        <div class="demo-control-strip" id="demo-instructions">
+          <div class="demo-drive" role="group" aria-label="Hold a button to move the robot">
+            <button type="button" data-drive="turn-left" aria-label="Turn left, Q"><kbd>Q</kbd><span>↶</span></button>
+            <button type="button" data-drive="forward" aria-label="Move forward, W"><kbd>W</kbd><span>↑</span></button>
+            <button type="button" data-drive="turn-right" aria-label="Turn right, E"><kbd>E</kbd><span>↷</span></button>
+            <button type="button" data-drive="left" aria-label="Move left, A"><kbd>A</kbd><span>←</span></button>
+            <button type="button" data-drive="back" aria-label="Move backward, S"><kbd>S</kbd><span>↓</span></button>
+            <button type="button" data-drive="right" aria-label="Move right, D"><kbd>D</kbd><span>→</span></button>
+          </div>
+          <div class="demo-instructions"><strong>Click the scene, then hold a key.</strong><p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>Q</kbd><kbd>E</kbd> turn · <kbd>R</kbd> reset<br>Drag to orbit · Scroll to zoom · Space to pause</p></div>
+          <div class="demo-speed-control">
+            <label for="demo-speed">Move speed</label><output for="demo-speed" data-demo-speed-value>0.4 m/s</output>
+            <input id="demo-speed" data-demo-speed type="range" min="0.1" max="1.0" step="0.1" value="0.4" aria-label="Forward movement speed in metres per second">
+          </div>
+          <label class="demo-cloud-toggle"><input type="checkbox" data-demo-cloud> Show terrain points</label>
+        </div>
+        <p class="demo-course-route" data-demo-course-route hidden>Stairs → Stepping stones → Holes → Downslope → Limbo → Hurdles → Pillars → Doorway</p>
+        <p class="demo-status" data-demo-status role="status">Ready when you are. You can also hold the on-screen controls.</p>
+      </div>
+      <p class="demo-caption measure">Bi-HAM and MuJoCo physics run locally in your browser. The point-cloud map supplies terrain observations. Keep to the narrow obstacle course and reset after crossing. The interactive reset and manual commands differ from the recorded evaluation protocol; speed depends on your device.</p>
+      <noscript><p class="measure">Enable JavaScript to run the interactive simulation. Recorded traversal videos are available above.</p></noscript>
+    </section>
+
+    <section id="results" class="section">
+      <div class="wide">
+        <h2>Experimental results</h2>
+        <p class="intro">Bi-HAM’s traversal success at approximately 0.16 billion interactions exceeds every other compared architecture at approximately 0.5 billion. The comparison uses three matched training seeds and networks with approximately one million parameters.</p>
+        <div class="result-grid">
+          <article>
+            <h3>Learning progression</h3>
+            <figure class="paper-figure">
+              <a class="figure-link" href="assets/web/images/curriculum.webp" data-figure="Learning progression"><img src="assets/web/images/curriculum.webp" width="1404" height="842" alt="Normalized terrain curriculum level for six architectures, with checkpoint A at approximately 0.16 billion interactions and checkpoint B at approximately 0.5 billion." loading="lazy"><span class="expand-icon" aria-hidden="true"></span></a>
+              <figcaption>Difficulty is normalized by the highest level solved across the baselines. Curves and shading show the mean and one standard deviation across three seeds. The marked checkpoints, <strong>(A) ≈0.16B</strong> and <strong>(B) ≈0.5B</strong> interactions, are also used for the fixed-domain evaluation.</figcaption>
+            </figure>
+          </article>
+          <article>
+            <h3>Fixed-domain traversal success</h3>
+            <figure class="paper-figure">
+              <a class="figure-link" href="assets/web/images/fixed-domain.webp" data-figure="Traversal success at two training checkpoints"><img src="assets/web/images/fixed-domain.webp" width="1438" height="745" alt="Paired bars compare mean fixed-domain traversal success for six architectures at A, approximately 0.16 billion interactions, and B, approximately 0.5 billion." loading="lazy"><span class="expand-icon" aria-hidden="true"></span></a>
+              <figcaption>At (A), mean success is approximately <strong>92% for Bi-HAM</strong>, 81% for HAM-AUG, and 79% for HAM. At (B), Bi-HAM reaches <strong>92.49%</strong>. Each checkpoint uses 1,024 trials per domain and seed across eight equally weighted domains; error bars show one standard deviation across three seeds.</figcaption>
+            </figure>
+          </article>
+        </div>
+      </div>
+      <div class="benchmark content" id="mujoco-results">
+        <h3>Released-policy evaluation in MuJoCo</h3>
+        <div class="mujoco-comparison">
+          <figure class="paper-figure">
+            <a class="figure-link" href="assets/web/comparison/radar.webp" data-figure="Released-policy MuJoCo evaluation"><img src="assets/web/comparison/radar.webp" width="2147" height="1757" alt="Radar plot comparing the maximum terrain difficulty reliably traversed by Bi-HAM, CAT, HIW, WYS, and RPL across terrain types." loading="lazy"><span class="expand-icon" aria-hidden="true"></span></a>
+            <figcaption>Maximum reliably traversed terrain difficulty (&ge;90% success).</figcaption>
+          </figure>
+          <div class="mujoco-evidence">
+            <p>We compare Bi-HAM with publicly released locomotion policies in MuJoCo on terrain geometries based on the real-world course. We vary terrain difficulty and measure traversal success. Bi-HAM maintains strong performance across terrain types, while the other policies show more terrain-dependent results.</p>
+            <div class="benchmark-downloads"><a href="assets/web/comparison/max-levels.csv" download>Results CSV</a><a href="assets/web/comparison/radar.pdf" target="_blank" rel="noopener">Figure PDF</a></div>
+            <p class="figure-note">Released policy sources: <a href="https://huggingface.co/Axian12138/Click-and-Traverse" target="_blank" rel="noopener">CAT</a>, <a href="https://project-instinct.github.io/hiking-in-the-wild/" target="_blank" rel="noopener">HIW</a>, <a href="https://leggedrobotics.github.io/watch-your-step/" target="_blank" rel="noopener">WYS</a>, <a href="https://github.com/amazon-far/RPL" target="_blank" rel="noopener">RPL</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="analysis" class="section ruled">
+      <div class="content">
+        <h2>Understanding the learned policy</h2>
+        <article id="routing" class="study">
+          <div class="study-text">
+            <h3>Terrain-conditioned routing</h3>
+            <p>We projected router embeddings from simulated rollouts with UMAP and clustered the projection with HDBSCAN. Ascent and descent form distinct groups, each containing both stairs and slopes.</p>
+            <p>In one routing row, stepping stones and holes assign similar weight to the same module. Their shared need for careful foothold placement offers one interpretation of this pattern.</p>
+            <p>Terrain-wise PPO gradient measurements are consistent with reduced conflict for several task pairs: the limbo–hurdles cosine changes from −0.48 with MLP to −0.12 with HAM. The effect varies by pair; limbo–stairs changes from +0.45 to −0.13.</p>
+          </div>
+          <figure class="paper-figure">
+            <a class="figure-link" href="assets/web/images/routing.webp" data-figure="Routing across terrain contexts"><img src="assets/web/images/routing.webp" loading="lazy" width="1700" height="1356" alt="Nine representative simulation states with heatmaps of cluster-mean routing coefficients, including overhang, ascent, descent, hole, and stepping stone."><span class="expand-icon" aria-hidden="true"></span></a>
+            <figcaption>Each scene is one recorded state. Its heatmap shows routing coefficients averaged over the corresponding cluster.</figcaption>
+          </figure>
+        </article>
+      </div>
+      <article id="transfer" class="transfer-study wide" aria-labelledby="transfer-title">
+        <div class="transfer-heading">
+          <h3 id="transfer-title">Bilateral skill transfer</h3>
+          <p>Learn on left-side hurdles. Evaluate the same policy on the unseen right-side configuration, without further training.</p>
+        </div>
+        <div class="transfer-panel" data-transfer-comparison data-duration="24.333333">
+          <div class="transfer-transport" hidden>
+            <button type="button" class="transfer-play" data-transfer-play>Play all six videos</button>
+            <button type="button" class="transfer-replay" data-transfer-replay>Replay</button>
+            <label class="sr-only" for="transfer-time">Seek within the six-video comparison</label>
+            <input id="transfer-time" class="transfer-timeline" data-transfer-time type="range" min="0" max="24.333333" step="0.05" value="0">
+            <output class="transfer-clock" aria-live="off" for="transfer-time" data-transfer-clock>0:00 / 0:24</output>
+          </div>
+          <div class="transfer-grid">
+              <div class="transfer-policy-column">
+                <h4 class="transfer-policy"><strong>HAM</strong><span>Modular network</span></h4>
+                <figure class="transfer-clip">
+                  <figcaption class="transfer-side"><strong>Trained side</strong><span>Left-side hurdles</span></figcaption>
+                  <video src="assets/web/videos/transfer-ham-left.mp4" poster="assets/web/posters/transfer-ham-left.webp"
+                         width="1920" height="1014" controls muted playsinline preload="none" loading="lazy"
+                         data-transfer-video data-sync-group="transfer-all"
+                         aria-label="HAM on trained left-side hurdles"></video>
+                  <div class="transfer-clip-caption"><span class="transfer-result">Successful</span><a class="transfer-open" href="assets/web/videos/transfer-ham-left.mp4" target="_blank" rel="noopener" aria-label="Open the full-size HAM left-side recording">Full size</a><span class="transfer-ended" aria-live="polite">Episode ended</span></div>
+                </figure>
+                <div class="transfer-connector" aria-hidden="true"><svg viewBox="0 0 28 36"><path d="M14 2v29M5 23l9 9 9-9"/></svg></div>
+                <figure class="transfer-clip">
+                  <figcaption class="transfer-side"><strong>Unseen side</strong><span>Right-side hurdles</span></figcaption>
+                  <video src="assets/web/videos/transfer-ham-right.mp4" poster="assets/web/posters/transfer-ham-right.webp"
+                         width="1920" height="1014" controls muted playsinline preload="none" loading="lazy"
+                         data-transfer-video data-sync-group="transfer-all"
+                         aria-label="HAM on held-out right-side hurdles"></video>
+                  <div class="transfer-clip-caption"><span class="transfer-result transfer-result-failed">Unsuccessful</span><a class="transfer-open" href="assets/web/videos/transfer-ham-right.mp4" target="_blank" rel="noopener" aria-label="Open the full-size HAM right-side recording">Full size</a><span class="transfer-ended" aria-live="polite">Episode ended</span></div>
+                </figure>
+              </div>
+              <div class="transfer-policy-column">
+                <h4 class="transfer-policy"><strong>HAM-AUG</strong><span>Mirrored augmentation</span></h4>
+                <figure class="transfer-clip">
+                  <figcaption class="transfer-side"><strong>Trained side</strong><span>Left-side hurdles</span></figcaption>
+                  <video src="assets/web/videos/transfer-ham-aug-left.mp4" poster="assets/web/posters/transfer-ham-aug-left.webp"
+                         width="1920" height="1014" controls muted playsinline preload="none" loading="lazy"
+                         data-transfer-video data-sync-group="transfer-all"
+                         aria-label="HAM-AUG on trained left-side hurdles"></video>
+                  <div class="transfer-clip-caption"><span class="transfer-result">Successful</span><a class="transfer-open" href="assets/web/videos/transfer-ham-aug-left.mp4" target="_blank" rel="noopener" aria-label="Open the full-size HAM-AUG left-side recording">Full size</a><span class="transfer-ended" aria-live="polite">Episode ended</span></div>
+                </figure>
+                <div class="transfer-connector" aria-hidden="true"><svg viewBox="0 0 28 36"><path d="M14 2v29M5 23l9 9 9-9"/></svg></div>
+                <figure class="transfer-clip">
+                  <figcaption class="transfer-side"><strong>Unseen side</strong><span>Right-side hurdles</span></figcaption>
+                  <video src="assets/web/videos/transfer-ham-aug-right.mp4" poster="assets/web/posters/transfer-ham-aug-right.webp"
+                         width="1920" height="1014" controls muted playsinline preload="none" loading="lazy"
+                         data-transfer-video data-sync-group="transfer-all"
+                         aria-label="HAM-AUG on held-out right-side hurdles"></video>
+                  <div class="transfer-clip-caption"><span class="transfer-result">Successful</span><a class="transfer-open" href="assets/web/videos/transfer-ham-aug-right.mp4" target="_blank" rel="noopener" aria-label="Open the full-size HAM-AUG right-side recording">Full size</a><span class="transfer-ended" aria-live="polite">Episode ended</span></div>
+                </figure>
+              </div>
+              <div class="transfer-policy-column transfer-policy-featured">
+                <h4 class="transfer-policy"><strong>Bi-HAM</strong><span>Bilateral module sharing</span></h4>
+                <figure class="transfer-clip">
+                  <figcaption class="transfer-side"><strong>Trained side</strong><span>Left-side hurdles</span></figcaption>
+                  <video src="assets/web/videos/transfer-bi-ham-left.mp4" poster="assets/web/posters/transfer-bi-ham-left.webp"
+                         width="1920" height="1014" controls muted playsinline preload="none" loading="lazy"
+                         data-transfer-video data-sync-group="transfer-all"
+                         aria-label="Bi-HAM on trained left-side hurdles"></video>
+                  <div class="transfer-clip-caption"><span class="transfer-result">Successful</span><a class="transfer-open" href="assets/web/videos/transfer-bi-ham-left.mp4" target="_blank" rel="noopener" aria-label="Open the full-size Bi-HAM left-side recording">Full size</a><span class="transfer-ended" aria-live="polite">Episode ended</span></div>
+                </figure>
+                <div class="transfer-connector" aria-hidden="true"><svg viewBox="0 0 28 36"><path d="M14 2v29M5 23l9 9 9-9"/></svg></div>
+                <figure class="transfer-clip">
+                  <figcaption class="transfer-side"><strong>Unseen side</strong><span>Right-side hurdles</span></figcaption>
+                  <video src="assets/web/videos/transfer-bi-ham-right.mp4" poster="assets/web/posters/transfer-bi-ham-right.webp"
+                         width="1920" height="1014" controls muted playsinline preload="none" loading="lazy"
+                         data-transfer-video data-sync-group="transfer-all"
+                         aria-label="Bi-HAM on held-out right-side hurdles"></video>
+                  <div class="transfer-clip-caption"><span class="transfer-result">Successful</span><a class="transfer-open" href="assets/web/videos/transfer-bi-ham-right.mp4" target="_blank" rel="noopener" aria-label="Open the full-size Bi-HAM right-side recording">Full size</a><span class="transfer-ended" aria-live="polite">Episode ended</span></div>
+                </figure>
+              </div>
+          </div>
+          <p class="transfer-playback-message" role="status" hidden></p>
+        </div>
+        <div class="transfer-context">
+          <p>HAM-AUG and Bi-HAM both transfer the skill to the reflected side. Bi-HAM does so without mirrored training examples.</p>
+          <p class="figure-note">Representative simulation rollouts over 20 cm hurdles, at their recorded speed. Shorter episodes hold their final frame; all six videos replay together after the longest recording.</p>
+        </div>
+        <figure class="transfer-flow" aria-labelledby="transfer-flow-caption">
+          <div class="transfer-flow-pair">
+            <div class="transfer-flow-scene">
+              <a class="figure-link" href="assets/web/images/transfer-trained-snapshot.webp" data-figure="Bi-HAM: trained left side"><img src="assets/web/images/transfer-trained-snapshot.webp" loading="lazy" width="503" height="384" alt="Bi-HAM stepping over a left-side hurdle in the trained configuration, as shown in the paper."></a>
+              <p><strong>Learned on the left</strong><span>Trained configuration</span></p>
+            </div>
+            <div class="transfer-flow-arrow">
+              <strong>Skill transfer</strong>
+              <svg viewBox="0 0 180 30" aria-hidden="true"><path d="M4 15h166M157 3l13 12-13 12"/></svg>
+              <span>No further training</span>
+            </div>
+            <div class="transfer-flow-scene">
+              <a class="figure-link" href="assets/web/images/transfer-reflected-snapshot.webp" data-figure="Bi-HAM: held-out right side"><img src="assets/web/images/transfer-reflected-snapshot.webp" loading="lazy" width="503" height="384" alt="Bi-HAM stepping over a right-side hurdle in the reflected test configuration, in the original opposing view from the paper."></a>
+              <p><strong>Transferred to the right</strong><span>Held-out reflected configuration</span></p>
+            </div>
+          </div>
+          <figcaption id="transfer-flow-caption">Bi-HAM snapshots from the paper, shown in their original views. The same policy traverses both configurations.</figcaption>
+        </figure>
+        <details class="transfer-protocol">
+          <summary>Evaluation counts and full paper comparison</summary>
+          <p>All three policies completed all 32 trained-side trials. On the held-out side, HAM completed 0 of 32 trials, while HAM-AUG and Bi-HAM each completed all 32. The videos show individual representative rollouts.</p>
+          <figure class="paper-figure">
+            <a class="figure-link" href="assets/web/images/transfer.webp" data-figure="Bilateral skill transfer"><img src="assets/web/images/transfer.webp" loading="lazy" width="1650" height="885" alt="Paper comparison of HAM, HAM-AUG, and Bi-HAM on the trained left-side and held-out right-side configurations."><span class="expand-icon" aria-hidden="true"></span></a>
+          </figure>
+        </details>
+      </article>
+    </section>
+    <section id="citation" class="section citation" aria-labelledby="citation-title">
+      <div class="content">
+        <div class="citation-heading">
+          <div><h2 id="citation-title">BibTeX</h2><p>Citation for the manuscript under review.</p></div>
+          <div class="citation-actions"><button type="button" id="copy-citation" hidden>Copy BibTeX</button><a href="assets/web/resources/biham.bib" download="biham.bib">Download .bib</a></div>
+        </div>
+        <pre class="citation-code" tabindex="0" aria-label="BibTeX citation"><code id="bibtex">@unpublished{biham,
+  title = {{Bilaterally Equivariant and Modular Architecture for Learning General-Terrain Humanoid Locomotion}},
+  author = {Cho, Jamie and Moon, Dongjae and Kim, Beomjoon},
+  note = {Under review at The International Journal of Robotics Research (IJRR)}
+}</code></pre>
+        <p id="citation-status" class="citation-status" role="status"></p>
+      </div>
+    </section>
+  </main>
+  <footer class="page-footer content">
+    <span>Bi-HAM · IJRR under review</span>
+    <a href="#top">Back to top</a>
+  </footer>
+
+  <dialog id="media-viewer" aria-labelledby="viewer-title">
+    <div class="viewer-head">
+      <h2 id="viewer-title">Media viewer</h2>
+      <div class="viewer-actions"><button type="button" id="zoom-figure" aria-pressed="false">Actual size</button><button type="button" id="close-viewer">Close</button></div>
+    </div>
+    <div class="viewer-stage" tabindex="0" aria-label="Media detail"></div>
+    <p class="viewer-caption"></p>
+  </dialog>
+</body>
+</html>

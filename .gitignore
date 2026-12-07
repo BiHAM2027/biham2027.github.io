@@ -1,0 +1,11 @@
+*.pdf
+!/assets/web/resources/*.pdf
+!/assets/web/comparison/radar.pdf
+*.ppt
+*.pptx
+/assets/images/
+/assets/videos/
+/dist/
+/dist-*/
+__pycache__/
+.DS_Store

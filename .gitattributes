@@ -1,0 +1,3 @@
+# Preserve upstream generated/vendored source and mesh bytes.
+assets/web/demo/vendor/** -whitespace
+assets/web/demo/scenes/meshes/*.obj -whitespace

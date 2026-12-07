@@ -1,0 +1,309 @@
+{
+  "meshes": [
+    {
+      "id": 0,
+      "name": "pelvis",
+      "vertex_offset_bytes": 0,
+      "vertex_count": 10620,
+      "face_offset_bytes": 127440,
+      "face_count": 21216
+    },
+    {
+      "id": 1,
+      "name": "pelvis_contour_link",
+      "vertex_offset_bytes": 382032,
+      "vertex_count": 18055,
+      "face_offset_bytes": 598692,
+      "face_count": 36102
+    },
+    {
+      "id": 2,
+      "name": "left_hip_pitch_link",
+      "vertex_offset_bytes": 1031916,
+      "vertex_count": 1811,
+      "face_offset_bytes": 1053648,
+      "face_count": 3632
+    },
+    {
+      "id": 3,
+      "name": "left_hip_roll_link",
+      "vertex_offset_bytes": 1097232,
+      "vertex_count": 1925,
+      "face_offset_bytes": 1120332,
+      "face_count": 3842
+    },
+    {
+      "id": 4,
+      "name": "left_hip_yaw_link",
+      "vertex_offset_bytes": 1166436,
+      "vertex_count": 2987,
+      "face_offset_bytes": 1202280,
+      "face_count": 5924
+    },
+    {
+      "id": 5,
+      "name": "left_knee_link",
+      "vertex_offset_bytes": 1273368,
+      "vertex_count": 8558,
+      "face_offset_bytes": 1376064,
+      "face_count": 17096
+    },
+    {
+      "id": 6,
+      "name": "left_ankle_pitch_link",
+      "vertex_offset_bytes": 1581216,
+      "vertex_count": 714,
+      "face_offset_bytes": 1589784,
+      "face_count": 1422
+    },
+    {
+      "id": 7,
+      "name": "left_ankle_roll_link",
+      "vertex_offset_bytes": 1606848,
+      "vertex_count": 6543,
+      "face_offset_bytes": 1685364,
+      "face_count": 13066
+    },
+    {
+      "id": 8,
+      "name": "right_hip_pitch_link",
+      "vertex_offset_bytes": 1842156,
+      "vertex_count": 1807,
+      "face_offset_bytes": 1863840,
+      "face_count": 3624
+    },
+    {
+      "id": 9,
+      "name": "right_hip_roll_link",
+      "vertex_offset_bytes": 1907328,
+      "vertex_count": 1930,
+      "face_offset_bytes": 1930488,
+      "face_count": 3852
+    },
+    {
+      "id": 10,
+      "name": "right_hip_yaw_link",
+      "vertex_offset_bytes": 1976712,
+      "vertex_count": 2987,
+      "face_offset_bytes": 2012556,
+      "face_count": 5924
+    },
+    {
+      "id": 11,
+      "name": "right_knee_link",
+      "vertex_offset_bytes": 2083644,
+      "vertex_count": 8532,
+      "face_offset_bytes": 2186028,
+      "face_count": 17044
+    },
+    {
+      "id": 12,
+      "name": "right_ankle_pitch_link",
+      "vertex_offset_bytes": 2390556,
+      "vertex_count": 714,
+      "face_offset_bytes": 2399124,
+      "face_count": 1422
+    },
+    {
+      "id": 13,
+      "name": "right_ankle_roll_link",
+      "vertex_offset_bytes": 2416188,
+      "vertex_count": 6547,
+      "face_offset_bytes": 2494752,
+      "face_count": 13074
+    },
+    {
+      "id": 14,
+      "name": "waist_yaw_link",
+      "vertex_offset_bytes": 2651640,
+      "vertex_count": 3326,
+      "face_offset_bytes": 2691552,
+      "face_count": 6724
+    },
+    {
+      "id": 15,
+      "name": "waist_roll_link",
+      "vertex_offset_bytes": 2772240,
+      "vertex_count": 237,
+      "face_offset_bytes": 2775084,
+      "face_count": 482
+    },
+    {
+      "id": 16,
+      "name": "torso_link",
+      "vertex_offset_bytes": 2780868,
+      "vertex_count": 22296,
+      "face_offset_bytes": 3048420,
+      "face_count": 44658
+    },
+    {
+      "id": 17,
+      "name": "logo_link",
+      "vertex_offset_bytes": 3584316,
+      "vertex_count": 2462,
+      "face_offset_bytes": 3613860,
+      "face_count": 4866
+    },
+    {
+      "id": 18,
+      "name": "head_link",
+      "vertex_offset_bytes": 3672252,
+      "vertex_count": 9327,
+      "face_offset_bytes": 3784176,
+      "face_count": 18654
+    },
+    {
+      "id": 19,
+      "name": "waist_support_link",
+      "vertex_offset_bytes": 4008024,
+      "vertex_count": 1504,
+      "face_offset_bytes": 4026072,
+      "face_count": 3008
+    },
+    {
+      "id": 20,
+      "name": "left_shoulder_pitch_link",
+      "vertex_offset_bytes": 4062168,
+      "vertex_count": 1770,
+      "face_offset_bytes": 4083408,
+      "face_count": 3534
+    },
+    {
+      "id": 21,
+      "name": "left_shoulder_roll_link",
+      "vertex_offset_bytes": 4125816,
+      "vertex_count": 4004,
+      "face_offset_bytes": 4173864,
+      "face_count": 8004
+    },
+    {
+      "id": 22,
+      "name": "left_shoulder_yaw_link",
+      "vertex_offset_bytes": 4269912,
+      "vertex_count": 2493,
+      "face_offset_bytes": 4299828,
+      "face_count": 4982
+    },
+    {
+      "id": 23,
+      "name": "left_elbow_link",
+      "vertex_offset_bytes": 4359612,
+      "vertex_count": 905,
+      "face_offset_bytes": 4370472,
+      "face_count": 1774
+    },
+    {
+      "id": 24,
+      "name": "left_wrist_roll_link",
+      "vertex_offset_bytes": 4391760,
+      "vertex_count": 3563,
+      "face_offset_bytes": 4434516,
+      "face_count": 7122
+    },
+    {
+      "id": 25,
+      "name": "left_wrist_pitch_link",
+      "vertex_offset_bytes": 4519980,
+      "vertex_count": 861,
+      "face_offset_bytes": 4530312,
+      "face_count": 1718
+    },
+    {
+      "id": 26,
+      "name": "left_wrist_yaw_link",
+      "vertex_offset_bytes": 4550928,
+      "vertex_count": 3188,
+      "face_offset_bytes": 4589184,
+      "face_count": 6372
+    },
+    {
+      "id": 27,
+      "name": "left_rubber_hand",
+      "vertex_offset_bytes": 4665648,
+      "vertex_count": 22876,
+      "face_offset_bytes": 4940160,
+      "face_count": 45748
+    },
+    {
+      "id": 28,
+      "name": "right_shoulder_pitch_link",
+      "vertex_offset_bytes": 5489136,
+      "vertex_count": 1770,
+      "face_offset_bytes": 5510376,
+      "face_count": 3534
+    },
+    {
+      "id": 29,
+      "name": "right_shoulder_roll_link",
+      "vertex_offset_bytes": 5552784,
+      "vertex_count": 4020,
+      "face_offset_bytes": 5601024,
+      "face_count": 8036
+    },
+    {
+      "id": 30,
+      "name": "right_shoulder_yaw_link",
+      "vertex_offset_bytes": 5697456,
+      "vertex_count": 2501,
+      "face_offset_bytes": 5727468,
+      "face_count": 4998
+    },
+    {
+      "id": 31,
+      "name": "right_elbow_link",
+      "vertex_offset_bytes": 5787444,
+      "vertex_count": 889,
+      "face_offset_bytes": 5798112,
+      "face_count": 1774
+    },
+    {
+      "id": 32,
+      "name": "right_wrist_roll_link",
+      "vertex_offset_bytes": 5819400,
+      "vertex_count": 3562,
+      "face_offset_bytes": 5862144,
+      "face_count": 7120
+    },
+    {
+      "id": 33,
+      "name": "right_wrist_pitch_link",
+      "vertex_offset_bytes": 5947584,
+      "vertex_count": 797,
+      "face_offset_bytes": 5957148,
+      "face_count": 1590
+    },
+    {
+      "id": 34,
+      "name": "right_wrist_yaw_link",
+      "vertex_offset_bytes": 5976228,
+      "vertex_count": 3425,
+      "face_offset_bytes": 6017328,
+      "face_count": 6828
+    },
+    {
+      "id": 35,
+      "name": "right_rubber_hand",
+      "vertex_offset_bytes": 6099264,
+      "vertex_count": 21928,
+      "face_offset_bytes": 6362400,
+      "face_count": 43852
+    },
+    {
+      "id": 36,
+      "name": "left_ankle_roll_link_cvx",
+      "vertex_offset_bytes": 6888624,
+      "vertex_count": 1235,
+      "face_offset_bytes": 6903444,
+      "face_count": 2466
+    },
+    {
+      "id": 37,
+      "name": "right_ankle_roll_link_cvx",
+      "vertex_offset_bytes": 6933036,
+      "vertex_count": 1248,
+      "face_offset_bytes": 6948012,
+      "face_count": 2492
+    }
+  ],
+  "source": "MuJoCo 3.10.0 compiled mesh vertices/indices; pair with data.geom_xpos / geom_xmat"
+}
