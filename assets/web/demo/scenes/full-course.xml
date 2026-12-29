@@ -1,0 +1,856 @@
+<mujoco model="g1_29dof scene">
+  <include file="robot.xml" />
+  <statistic center="0 0 0.5" extent="2.0" />
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0" />
+    <rgba haze="0.15 0.25 0.35 1" />
+    <global azimuth="-130" elevation="-20" />
+  </visual>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072" />
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" markrgb="0.8 0.8 0.8" width="300" height="300" />
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2" />
+    <mesh name="terrain_wedge_1" vertex="0.5 -0.5 0 0.5 0.5 0 -0.5 -0.5 0 -0.5 0.5 0 -0.5 -0.5 0.5 -0.5 0.5 0.5" face="5 4 0 1 5 0 3 5 1 4 2 0" inertia="shell" />
+  </asset>
+  <worldbody>
+    <light pos="0 0 1.5" dir="0 0 -1" directional="true" />
+    <geom name="floor" size="0 0 0.05" type="plane" material="groundplane" />
+    <site name="com_marker" pos="0.1 0 0" size="0.05" rgba="1 0 0 1" type="sphere" />
+    <site name="left_hand_marker" pos="0.1 0 0" size="0.025" rgba="0 1 0 1" type="sphere" />
+    <site name="right_hand_marker" pos="0.1 0 0" size="0.025" rgba="0 1 0 1" type="sphere" />
+    <site name="left_foot_marker" pos="0.1 0 0" size="0.025" rgba="1 0 0 1" type="sphere" />
+    <site name="right_foot_marker" pos="0.1 0 0" size="0.025" rgba="1 0 0 1" type="sphere" />
+    <camera name="global_view" pos="2.910 -5.040 3.860" xyaxes="0.866 0.500 0.000 -0.250 0.433 0.866" />
+    <geom name="obstacle_floor_0_z_pos" type="box" pos="-0.01 -0.4225 0.002" size="0.49 0.0775 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_1_z_pos" type="box" pos="-0.01 -0.2 0.002" size="0.49 0.145 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_2_z_pos" type="box" pos="-0.01 0 0.002" size="0.49 0.055 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_3_z_pos" type="box" pos="-0.01 0.2 0.002" size="0.49 0.145 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_4_z_pos" type="box" pos="-0.01 0.4125 0.002" size="0.49 0.0675 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_5_z_pos" type="box" pos="-0.01 0.49 0.002" size="0.49 0.01 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_6_z_pos" type="box" pos="-0.01 0.51 0.002" size="0.49 0.01 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_7_z_pos" type="box" pos="-0.01 0.5275 0.002" size="0.49 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_8_z_pos" type="box" pos="-0.01 0.57375 0.002" size="0.49 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_9_z_pos" type="box" pos="-0.01 0.61625 0.002" size="0.49 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_10_z_pos" type="box" pos="-0.01 0.6275 0.002" size="0.49 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_11_z_pos" type="box" pos="-0.01 0.66625 0.002" size="0.49 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_12_z_pos" type="box" pos="-0.01 0.8275 0.002" size="0.49 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_13_z_pos" type="box" pos="-0.01 1 0.002" size="0.49 0.0425 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_14_z_pos" type="box" pos="-0.01 1.1725 0.002" size="0.49 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_15_z_pos" type="box" pos="-0.01 1.33375 0.002" size="0.49 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_16_z_pos" type="box" pos="-0.01 1.3725 0.002" size="0.49 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_17_z_pos" type="box" pos="-0.01 1.38375 0.002" size="0.49 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_18_z_pos" type="box" pos="-0.01 1.42625 0.002" size="0.49 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_19_z_pos" type="box" pos="-0.01 1.4825 0.002" size="0.49 0.0175 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_20_z_pos" type="box" pos="0.71875 0.5275 0.002" size="0.23875 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_21_z_pos" type="box" pos="0.71875 0.57375 0.002" size="0.23875 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_22_z_pos" type="box" pos="0.71875 0.61625 0.002" size="0.23875 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_23_z_pos" type="box" pos="0.71875 0.6275 0.002" size="0.23875 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_24_z_pos" type="box" pos="0.71875 0.66625 0.002" size="0.23875 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_25_z_pos" type="box" pos="0.71875 0.8275 0.002" size="0.23875 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_26_z_pos" type="box" pos="0.71875 1 0.002" size="0.23875 0.0425 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_27_z_pos" type="box" pos="0.71875 1.1725 0.002" size="0.23875 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_28_z_pos" type="box" pos="0.71875 1.33375 0.002" size="0.23875 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_29_z_pos" type="box" pos="0.71875 1.3725 0.002" size="0.23875 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_30_z_pos" type="box" pos="0.71875 1.38375 0.002" size="0.23875 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_31_z_pos" type="box" pos="0.71875 1.42625 0.002" size="0.23875 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_32_z_pos" type="box" pos="0.71875 1.4825 0.002" size="0.23875 0.0175 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_33_z_pos" type="box" pos="1 0.5275 0.002" size="0.0425 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_34_z_pos" type="box" pos="1 0.57375 0.002" size="0.0425 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_35_z_pos" type="box" pos="1 0.61625 0.002" size="0.0425 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_36_z_pos" type="box" pos="1 0.6275 0.002" size="0.0425 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_37_z_pos" type="box" pos="1 1.3725 0.002" size="0.0425 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_38_z_pos" type="box" pos="1 1.38375 0.002" size="0.0425 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_39_z_pos" type="box" pos="1 1.42625 0.002" size="0.0425 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_40_z_pos" type="box" pos="1 1.4825 0.002" size="0.0425 0.0175 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_41_z_pos" type="box" pos="1.26125 0.5275 0.002" size="0.21875 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_42_z_pos" type="box" pos="1.26125 0.57375 0.002" size="0.21875 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_43_z_pos" type="box" pos="1.26125 0.61625 0.002" size="0.21875 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_44_z_pos" type="box" pos="1.26125 0.6275 0.002" size="0.21875 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_45_z_pos" type="box" pos="1.26125 0.66625 0.002" size="0.21875 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_46_z_pos" type="box" pos="1.26125 0.8275 0.002" size="0.21875 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_47_z_pos" type="box" pos="1.26125 1 0.002" size="0.21875 0.0425 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_48_z_pos" type="box" pos="1.26125 1.1725 0.002" size="0.21875 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_49_z_pos" type="box" pos="1.26125 1.33375 0.002" size="0.21875 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_50_z_pos" type="box" pos="1.26125 1.3725 0.002" size="0.21875 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_51_z_pos" type="box" pos="1.26125 1.38375 0.002" size="0.21875 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_52_z_pos" type="box" pos="1.26125 1.42625 0.002" size="0.21875 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_53_z_pos" type="box" pos="1.26125 1.4825 0.002" size="0.21875 0.0175 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_54_z_pos" type="box" pos="1.5 0.5275 0.002" size="0.02 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_55_z_pos" type="box" pos="1.5 0.57375 0.002" size="0.02 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_56_z_pos" type="box" pos="1.5 0.61625 0.002" size="0.02 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_57_z_pos" type="box" pos="1.5 0.6275 0.002" size="0.02 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_58_z_pos" type="box" pos="1.5 0.66625 0.002" size="0.02 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_59_z_pos" type="box" pos="1.5 0.8275 0.002" size="0.02 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_60_z_pos" type="box" pos="1.5 1 0.002" size="0.02 0.0425 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_61_z_pos" type="box" pos="1.5 1.1725 0.002" size="0.02 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_62_z_pos" type="box" pos="1.5 1.33375 0.002" size="0.02 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_63_z_pos" type="box" pos="1.5 1.3725 0.002" size="0.02 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_64_z_pos" type="box" pos="1.5 1.38375 0.002" size="0.02 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_65_z_pos" type="box" pos="1.5 1.42625 0.002" size="0.02 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_66_z_pos" type="box" pos="1.5 1.4825 0.002" size="0.02 0.0175 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_67_z_pos" type="box" pos="2 0.5275 0.002" size="0.48 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_68_z_pos" type="box" pos="2 0.57375 0.002" size="0.48 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_69_z_pos" type="box" pos="2 0.61625 0.002" size="0.48 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_70_z_pos" type="box" pos="2 0.6275 0.002" size="0.48 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_71_z_pos" type="box" pos="2 0.66625 0.002" size="0.48 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_72_z_pos" type="box" pos="2 0.8275 0.002" size="0.48 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_73_z_pos" type="box" pos="2 1 0.002" size="0.48 0.0425 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_74_z_pos" type="box" pos="2 1.1725 0.002" size="0.48 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_75_z_pos" type="box" pos="2 1.33375 0.002" size="0.48 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_76_z_pos" type="box" pos="2 1.3725 0.002" size="0.48 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_77_z_pos" type="box" pos="2 1.38375 0.002" size="0.48 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_78_z_pos" type="box" pos="2 1.42625 0.002" size="0.48 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_79_z_pos" type="box" pos="2 1.4825 0.002" size="0.48 0.0175 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_80_z_pos" type="box" pos="2.5 0.5275 0.002" size="0.02 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_81_z_pos" type="box" pos="2.5 0.57375 0.002" size="0.02 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_82_z_pos" type="box" pos="2.5 0.61625 0.002" size="0.02 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_83_z_pos" type="box" pos="2.5 0.6275 0.002" size="0.02 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_84_z_pos" type="box" pos="2.5 0.66625 0.002" size="0.02 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_85_z_pos" type="box" pos="2.5 0.8275 0.002" size="0.02 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_86_z_pos" type="box" pos="2.5 1 0.002" size="0.02 0.0425 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_87_z_pos" type="box" pos="2.5 1.1725 0.002" size="0.02 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_88_z_pos" type="box" pos="2.5 1.33375 0.002" size="0.02 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_89_z_pos" type="box" pos="2.5 1.3725 0.002" size="0.02 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_90_z_pos" type="box" pos="2.5 1.38375 0.002" size="0.02 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_91_z_pos" type="box" pos="2.5 1.42625 0.002" size="0.02 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_92_z_pos" type="box" pos="2.5 1.4825 0.002" size="0.02 0.0175 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_93_z_pos" type="box" pos="2.625 -0.4225 0.002" size="0.105 0.0775 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_94_z_pos" type="box" pos="2.625 -0.2 0.002" size="0.105 0.145 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_95_z_pos" type="box" pos="2.625 0 0.002" size="0.105 0.055 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_96_z_pos" type="box" pos="2.625 0.4125 0.002" size="0.105 0.0675 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_97_z_pos" type="box" pos="2.625 0.49 0.002" size="0.105 0.01 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_98_z_pos" type="box" pos="2.625 0.51 0.002" size="0.105 0.01 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_99_z_pos" type="box" pos="2.625 0.5275 0.002" size="0.105 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_100_z_pos" type="box" pos="2.625 0.57375 0.002" size="0.105 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_101_z_pos" type="box" pos="2.625 0.61625 0.002" size="0.105 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_102_z_pos" type="box" pos="2.625 0.6275 0.002" size="0.105 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_103_z_pos" type="box" pos="2.625 0.66625 0.002" size="0.105 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_104_z_pos" type="box" pos="2.625 0.8275 0.002" size="0.105 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_105_z_pos" type="box" pos="2.625 1 0.002" size="0.105 0.0425 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_106_z_pos" type="box" pos="2.625 1.1725 0.002" size="0.105 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_107_z_pos" type="box" pos="2.625 1.33375 0.002" size="0.105 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_108_z_pos" type="box" pos="2.625 1.3725 0.002" size="0.105 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_109_z_pos" type="box" pos="2.625 1.38375 0.002" size="0.105 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_110_z_pos" type="box" pos="2.625 1.42625 0.002" size="0.105 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_111_z_pos" type="box" pos="2.625 1.4825 0.002" size="0.105 0.0175 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_112_z_pos" type="box" pos="2.75 -0.4225 0.002" size="0.02 0.0775 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_113_z_pos" type="box" pos="2.75 0 0.002" size="0.02 0.055 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_114_z_pos" type="box" pos="2.75 0.4125 0.002" size="0.02 0.0675 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_115_z_pos" type="box" pos="2.75 0.49 0.002" size="0.02 0.01 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_116_z_pos" type="box" pos="2.75 0.51 0.002" size="0.02 0.01 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_117_z_pos" type="box" pos="2.75 0.5275 0.002" size="0.02 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_118_z_pos" type="box" pos="2.75 0.57375 0.002" size="0.02 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_119_z_pos" type="box" pos="2.75 0.61625 0.002" size="0.02 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_120_z_pos" type="box" pos="2.75 0.6275 0.002" size="0.02 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_121_z_pos" type="box" pos="2.75 0.66625 0.002" size="0.02 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_122_z_pos" type="box" pos="2.75 0.8275 0.002" size="0.02 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_123_z_pos" type="box" pos="2.75 1 0.002" size="0.02 0.0425 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_124_z_pos" type="box" pos="2.75 1.1725 0.002" size="0.02 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_125_z_pos" type="box" pos="2.75 1.33375 0.002" size="0.02 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_126_z_pos" type="box" pos="2.75 1.3725 0.002" size="0.02 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_127_z_pos" type="box" pos="2.75 1.38375 0.002" size="0.02 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_128_z_pos" type="box" pos="2.75 1.42625 0.002" size="0.02 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_129_z_pos" type="box" pos="2.75 1.4825 0.002" size="0.02 0.0175 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_130_z_pos" type="box" pos="2.86375 -0.4225 0.002" size="0.09375 0.0775 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_131_z_pos" type="box" pos="2.86375 0 0.002" size="0.09375 0.055 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_132_z_pos" type="box" pos="2.86375 0.2 0.002" size="0.09375 0.145 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_133_z_pos" type="box" pos="2.86375 0.4125 0.002" size="0.09375 0.0675 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_134_z_pos" type="box" pos="2.86375 0.49 0.002" size="0.09375 0.01 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_135_z_pos" type="box" pos="2.86375 0.51 0.002" size="0.09375 0.01 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_136_z_pos" type="box" pos="2.86375 0.5275 0.002" size="0.09375 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_137_z_pos" type="box" pos="2.86375 0.57375 0.002" size="0.09375 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_138_z_pos" type="box" pos="2.86375 0.61625 0.002" size="0.09375 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_139_z_pos" type="box" pos="2.86375 0.6275 0.002" size="0.09375 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_140_z_pos" type="box" pos="2.86375 0.66625 0.002" size="0.09375 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_141_z_pos" type="box" pos="2.86375 0.8275 0.002" size="0.09375 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_142_z_pos" type="box" pos="2.86375 1 0.002" size="0.09375 0.0425 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_143_z_pos" type="box" pos="2.86375 1.1725 0.002" size="0.09375 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_144_z_pos" type="box" pos="2.86375 1.33375 0.002" size="0.09375 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_145_z_pos" type="box" pos="2.86375 1.3725 0.002" size="0.09375 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_146_z_pos" type="box" pos="2.86375 1.38375 0.002" size="0.09375 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_147_z_pos" type="box" pos="2.86375 1.42625 0.002" size="0.09375 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_148_z_pos" type="box" pos="2.86375 1.4825 0.002" size="0.09375 0.0175 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_149_z_pos" type="box" pos="2.96875 -0.4225 0.002" size="0.01125 0.0775 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_150_z_pos" type="box" pos="2.96875 0 0.002" size="0.01125 0.055 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_151_z_pos" type="box" pos="2.96875 0.2 0.002" size="0.01125 0.145 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_152_z_pos" type="box" pos="2.96875 0.4125 0.002" size="0.01125 0.0675 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_153_z_pos" type="box" pos="2.96875 0.49 0.002" size="0.01125 0.01 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_154_z_pos" type="box" pos="2.96875 0.51 0.002" size="0.01125 0.01 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_155_z_pos" type="box" pos="2.96875 0.5275 0.002" size="0.01125 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_156_z_pos" type="box" pos="2.96875 0.57375 0.002" size="0.01125 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_157_z_pos" type="box" pos="2.96875 0.8275 0.002" size="0.01125 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_158_z_pos" type="box" pos="2.96875 1.1725 0.002" size="0.01125 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_159_z_pos" type="box" pos="2.96875 1.42625 0.002" size="0.01125 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_160_z_pos" type="box" pos="2.96875 1.4825 0.002" size="0.01125 0.0175 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_161_z_pos" type="box" pos="3 -0.4225 0.002" size="0.02 0.0775 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_162_z_pos" type="box" pos="3 0 0.002" size="0.02 0.055 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_163_z_pos" type="box" pos="3 0.4125 0.002" size="0.02 0.0675 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_164_z_pos" type="box" pos="3 0.49 0.002" size="0.02 0.01 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_165_z_pos" type="box" pos="3 0.51 0.002" size="0.02 0.01 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_166_z_pos" type="box" pos="3 0.5275 0.002" size="0.02 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_167_z_pos" type="box" pos="3 0.57375 0.002" size="0.02 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_168_z_pos" type="box" pos="3 0.8275 0.002" size="0.02 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_169_z_pos" type="box" pos="3 1.1725 0.002" size="0.02 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_170_z_pos" type="box" pos="3 1.42625 0.002" size="0.02 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_171_z_pos" type="box" pos="3 1.4825 0.002" size="0.02 0.0175 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_172_z_pos" type="box" pos="3.03125 -0.4225 0.002" size="0.01125 0.0775 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_173_z_pos" type="box" pos="3.03125 -0.2 0.002" size="0.01125 0.145 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_174_z_pos" type="box" pos="3.03125 0 0.002" size="0.01125 0.055 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_175_z_pos" type="box" pos="3.03125 0.4125 0.002" size="0.01125 0.0675 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_176_z_pos" type="box" pos="3.03125 0.49 0.002" size="0.01125 0.01 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_177_z_pos" type="box" pos="3.03125 0.51 0.002" size="0.01125 0.01 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_178_z_pos" type="box" pos="3.03125 0.5275 0.002" size="0.01125 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_179_z_pos" type="box" pos="3.03125 0.57375 0.002" size="0.01125 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_180_z_pos" type="box" pos="3.03125 0.8275 0.002" size="0.01125 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_181_z_pos" type="box" pos="3.03125 1.1725 0.002" size="0.01125 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_182_z_pos" type="box" pos="3.03125 1.42625 0.002" size="0.01125 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_183_z_pos" type="box" pos="3.03125 1.4825 0.002" size="0.01125 0.0175 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_184_z_pos" type="box" pos="3.13625 -0.4225 0.002" size="0.09375 0.0775 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_185_z_pos" type="box" pos="3.13625 -0.2 0.002" size="0.09375 0.145 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_186_z_pos" type="box" pos="3.13625 0 0.002" size="0.09375 0.055 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_187_z_pos" type="box" pos="3.13625 0.4125 0.002" size="0.09375 0.0675 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_188_z_pos" type="box" pos="3.13625 0.49 0.002" size="0.09375 0.01 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_189_z_pos" type="box" pos="3.13625 0.51 0.002" size="0.09375 0.01 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_190_z_pos" type="box" pos="3.13625 0.5275 0.002" size="0.09375 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_191_z_pos" type="box" pos="3.13625 0.57375 0.002" size="0.09375 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_192_z_pos" type="box" pos="3.13625 0.61625 0.002" size="0.09375 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_193_z_pos" type="box" pos="3.13625 0.6275 0.002" size="0.09375 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_194_z_pos" type="box" pos="3.13625 0.66625 0.002" size="0.09375 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_195_z_pos" type="box" pos="3.13625 0.8275 0.002" size="0.09375 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_196_z_pos" type="box" pos="3.13625 1 0.002" size="0.09375 0.0425 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_197_z_pos" type="box" pos="3.13625 1.1725 0.002" size="0.09375 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_198_z_pos" type="box" pos="3.13625 1.33375 0.002" size="0.09375 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_199_z_pos" type="box" pos="3.13625 1.3725 0.002" size="0.09375 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_200_z_pos" type="box" pos="3.13625 1.38375 0.002" size="0.09375 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_201_z_pos" type="box" pos="3.13625 1.42625 0.002" size="0.09375 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_202_z_pos" type="box" pos="3.13625 1.4825 0.002" size="0.09375 0.0175 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_203_z_pos" type="box" pos="3.25 -0.4225 0.002" size="0.02 0.0775 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_204_z_pos" type="box" pos="3.25 0 0.002" size="0.02 0.055 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_205_z_pos" type="box" pos="3.25 0.4125 0.002" size="0.02 0.0675 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_206_z_pos" type="box" pos="3.25 0.49 0.002" size="0.02 0.01 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_207_z_pos" type="box" pos="3.25 0.51 0.002" size="0.02 0.01 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_208_z_pos" type="box" pos="3.25 0.5275 0.002" size="0.02 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_209_z_pos" type="box" pos="3.25 0.57375 0.002" size="0.02 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_210_z_pos" type="box" pos="3.25 0.61625 0.002" size="0.02 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_211_z_pos" type="box" pos="3.25 0.6275 0.002" size="0.02 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_212_z_pos" type="box" pos="3.25 0.66625 0.002" size="0.02 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_213_z_pos" type="box" pos="3.25 0.8275 0.002" size="0.02 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_214_z_pos" type="box" pos="3.25 1 0.002" size="0.02 0.0425 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_215_z_pos" type="box" pos="3.25 1.1725 0.002" size="0.02 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_216_z_pos" type="box" pos="3.25 1.33375 0.002" size="0.02 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_217_z_pos" type="box" pos="3.25 1.3725 0.002" size="0.02 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_218_z_pos" type="box" pos="3.25 1.38375 0.002" size="0.02 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_219_z_pos" type="box" pos="3.25 1.42625 0.002" size="0.02 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_220_z_pos" type="box" pos="3.25 1.4825 0.002" size="0.02 0.0175 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_221_z_pos" type="box" pos="3.375 -0.4225 0.002" size="0.105 0.0775 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_222_z_pos" type="box" pos="3.375 0 0.002" size="0.105 0.055 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_223_z_pos" type="box" pos="3.375 0.2 0.002" size="0.105 0.145 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_224_z_pos" type="box" pos="3.375 0.4125 0.002" size="0.105 0.0675 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_225_z_pos" type="box" pos="3.375 0.49 0.002" size="0.105 0.01 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_226_z_pos" type="box" pos="3.375 0.51 0.002" size="0.105 0.01 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_227_z_pos" type="box" pos="3.375 0.5275 0.002" size="0.105 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_228_z_pos" type="box" pos="3.375 0.57375 0.002" size="0.105 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_229_z_pos" type="box" pos="3.375 0.61625 0.002" size="0.105 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_230_z_pos" type="box" pos="3.375 0.6275 0.002" size="0.105 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_231_z_pos" type="box" pos="3.375 0.66625 0.002" size="0.105 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_232_z_pos" type="box" pos="3.375 0.8275 0.002" size="0.105 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_233_z_pos" type="box" pos="3.375 1 0.002" size="0.105 0.0425 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_234_z_pos" type="box" pos="3.375 1.1725 0.002" size="0.105 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_235_z_pos" type="box" pos="3.375 1.33375 0.002" size="0.105 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_236_z_pos" type="box" pos="3.375 1.3725 0.002" size="0.105 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_237_z_pos" type="box" pos="3.375 1.38375 0.002" size="0.105 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_238_z_pos" type="box" pos="3.375 1.42625 0.002" size="0.105 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_239_z_pos" type="box" pos="3.375 1.4825 0.002" size="0.105 0.0175 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_240_z_pos" type="box" pos="3.5 0.5275 0.002" size="0.02 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_241_z_pos" type="box" pos="3.5 0.57375 0.002" size="0.02 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_242_z_pos" type="box" pos="3.5 0.61625 0.002" size="0.02 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_243_z_pos" type="box" pos="3.5 0.6275 0.002" size="0.02 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_244_z_pos" type="box" pos="3.5 0.66625 0.002" size="0.02 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_245_z_pos" type="box" pos="3.5 0.8275 0.002" size="0.02 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_246_z_pos" type="box" pos="3.5 1 0.002" size="0.02 0.0425 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_247_z_pos" type="box" pos="3.5 1.1725 0.002" size="0.02 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_248_z_pos" type="box" pos="3.5 1.33375 0.002" size="0.02 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_249_z_pos" type="box" pos="3.5 1.3725 0.002" size="0.02 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_250_z_pos" type="box" pos="3.5 1.38375 0.002" size="0.02 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_251_z_pos" type="box" pos="3.5 1.42625 0.002" size="0.02 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_252_z_pos" type="box" pos="3.5 1.4825 0.002" size="0.02 0.0175 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_253_z_pos" type="box" pos="4.01 0.5275 0.002" size="0.49 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_254_z_pos" type="box" pos="4.01 0.57375 0.002" size="0.49 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_255_z_pos" type="box" pos="4.01 0.61625 0.002" size="0.49 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_256_z_pos" type="box" pos="4.01 0.6275 0.002" size="0.49 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_257_z_pos" type="box" pos="4.01 0.66625 0.002" size="0.49 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_258_z_pos" type="box" pos="4.01 0.8275 0.002" size="0.49 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_259_z_pos" type="box" pos="4.01 1 0.002" size="0.49 0.0425 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_260_z_pos" type="box" pos="4.01 1.1725 0.002" size="0.49 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_261_z_pos" type="box" pos="4.01 1.33375 0.002" size="0.49 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_262_z_pos" type="box" pos="4.01 1.3725 0.002" size="0.49 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_263_z_pos" type="box" pos="4.01 1.38375 0.002" size="0.49 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_264_z_pos" type="box" pos="4.01 1.42625 0.002" size="0.49 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_265_z_pos" type="box" pos="4.01 1.4825 0.002" size="0.49 0.0175 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_266_z_pos" type="box" pos="4.51 0.5275 0.002" size="0.01 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_267_z_pos" type="box" pos="4.51 0.57375 0.002" size="0.01 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_268_z_pos" type="box" pos="4.51 0.61625 0.002" size="0.01 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_269_z_pos" type="box" pos="4.51 0.6275 0.002" size="0.01 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_270_z_pos" type="box" pos="4.51 0.66625 0.002" size="0.01 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_271_z_pos" type="box" pos="4.51 0.8275 0.002" size="0.01 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_272_z_pos" type="box" pos="4.51 1 0.002" size="0.01 0.0425 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_273_z_pos" type="box" pos="4.51 1.1725 0.002" size="0.01 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_274_z_pos" type="box" pos="4.51 1.33375 0.002" size="0.01 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_275_z_pos" type="box" pos="4.51 1.3725 0.002" size="0.01 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_276_z_pos" type="box" pos="4.51 1.38375 0.002" size="0.01 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_277_z_pos" type="box" pos="4.51 1.42625 0.002" size="0.01 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_278_z_pos" type="box" pos="4.51 1.4825 0.002" size="0.01 0.0175 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_279_z_pos" type="box" pos="4.5705 0.51 0.002" size="0.0505 0.01 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_280_z_pos" type="box" pos="4.5705 0.5275 0.002" size="0.0505 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_281_z_pos" type="box" pos="4.5705 0.57375 0.002" size="0.0505 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_282_z_pos" type="box" pos="4.5705 0.61625 0.002" size="0.0505 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_283_z_pos" type="box" pos="4.5705 0.6275 0.002" size="0.0505 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_284_z_pos" type="box" pos="4.5705 0.66625 0.002" size="0.0505 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_285_z_pos" type="box" pos="4.5705 0.8275 0.002" size="0.0505 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_286_z_pos" type="box" pos="4.5705 1 0.002" size="0.0505 0.0425 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_287_z_pos" type="box" pos="4.5705 1.1725 0.002" size="0.0505 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_288_z_pos" type="box" pos="4.5705 1.33375 0.002" size="0.0505 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_289_z_pos" type="box" pos="4.5705 1.3725 0.002" size="0.0505 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_290_z_pos" type="box" pos="4.5705 1.38375 0.002" size="0.0505 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_291_z_pos" type="box" pos="4.5705 1.42625 0.002" size="0.0505 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_292_z_pos" type="box" pos="4.5705 1.4825 0.002" size="0.0505 0.0175 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_293_z_pos" type="box" pos="5 0.51 0.002" size="0.321 0.01 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_294_z_pos" type="box" pos="5 0.5275 0.002" size="0.321 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_295_z_pos" type="box" pos="5 0.57375 0.002" size="0.321 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_296_z_pos" type="box" pos="5 0.61625 0.002" size="0.321 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_297_z_pos" type="box" pos="5 0.6275 0.002" size="0.321 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_298_z_pos" type="box" pos="5 0.66625 0.002" size="0.321 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_299_z_pos" type="box" pos="5 0.8275 0.002" size="0.321 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_300_z_pos" type="box" pos="5 1 0.002" size="0.321 0.0425 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_301_z_pos" type="box" pos="5 1.1725 0.002" size="0.321 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_302_z_pos" type="box" pos="5 1.33375 0.002" size="0.321 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_303_z_pos" type="box" pos="5 1.3725 0.002" size="0.321 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_304_z_pos" type="box" pos="5 1.38375 0.002" size="0.321 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_305_z_pos" type="box" pos="5 1.42625 0.002" size="0.321 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_306_z_pos" type="box" pos="5 1.4825 0.002" size="0.321 0.0175 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_307_z_pos" type="box" pos="5.4295 0.51 0.002" size="0.0505 0.01 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_308_z_pos" type="box" pos="5.4295 0.5275 0.002" size="0.0505 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_309_z_pos" type="box" pos="5.4295 0.57375 0.002" size="0.0505 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_310_z_pos" type="box" pos="5.4295 0.61625 0.002" size="0.0505 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_311_z_pos" type="box" pos="5.4295 0.6275 0.002" size="0.0505 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_312_z_pos" type="box" pos="5.4295 0.66625 0.002" size="0.0505 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_313_z_pos" type="box" pos="5.4295 0.8275 0.002" size="0.0505 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_314_z_pos" type="box" pos="5.4295 1 0.002" size="0.0505 0.0425 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_315_z_pos" type="box" pos="5.4295 1.1725 0.002" size="0.0505 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_316_z_pos" type="box" pos="5.4295 1.33375 0.002" size="0.0505 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_317_z_pos" type="box" pos="5.4295 1.3725 0.002" size="0.0505 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_318_z_pos" type="box" pos="5.4295 1.38375 0.002" size="0.0505 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_319_z_pos" type="box" pos="5.4295 1.42625 0.002" size="0.0505 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_320_z_pos" type="box" pos="5.4295 1.4825 0.002" size="0.0505 0.0175 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_321_z_pos" type="box" pos="5.49 0.5275 0.002" size="0.01 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_322_z_pos" type="box" pos="5.49 0.57375 0.002" size="0.01 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_323_z_pos" type="box" pos="5.49 0.61625 0.002" size="0.01 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_324_z_pos" type="box" pos="5.49 0.6275 0.002" size="0.01 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_325_z_pos" type="box" pos="5.49 0.66625 0.002" size="0.01 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_326_z_pos" type="box" pos="5.49 0.8275 0.002" size="0.01 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_327_z_pos" type="box" pos="5.49 1 0.002" size="0.01 0.0425 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_328_z_pos" type="box" pos="5.49 1.1725 0.002" size="0.01 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_329_z_pos" type="box" pos="5.49 1.33375 0.002" size="0.01 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_330_z_pos" type="box" pos="5.49 1.3725 0.002" size="0.01 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_331_z_pos" type="box" pos="5.49 1.38375 0.002" size="0.01 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_332_z_pos" type="box" pos="5.49 1.42625 0.002" size="0.01 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_333_z_pos" type="box" pos="5.49 1.4825 0.002" size="0.01 0.0175 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_334_z_pos" type="box" pos="5.99 0.5275 0.002" size="0.49 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_335_z_pos" type="box" pos="5.99 0.57375 0.002" size="0.49 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_336_z_pos" type="box" pos="5.99 0.61625 0.002" size="0.49 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_337_z_pos" type="box" pos="5.99 0.6275 0.002" size="0.49 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_338_z_pos" type="box" pos="5.99 0.66625 0.002" size="0.49 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_339_z_pos" type="box" pos="5.99 0.8275 0.002" size="0.49 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_340_z_pos" type="box" pos="5.99 1 0.002" size="0.49 0.0425 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_341_z_pos" type="box" pos="5.99 1.1725 0.002" size="0.49 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_342_z_pos" type="box" pos="5.99 1.33375 0.002" size="0.49 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_343_z_pos" type="box" pos="5.99 1.3725 0.002" size="0.49 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_344_z_pos" type="box" pos="5.99 1.38375 0.002" size="0.49 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_345_z_pos" type="box" pos="5.99 1.42625 0.002" size="0.49 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_346_z_pos" type="box" pos="5.99 1.4825 0.002" size="0.49 0.0175 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_347_z_pos" type="box" pos="6.5 0.5275 0.002" size="0.02 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_348_z_pos" type="box" pos="6.5 0.57375 0.002" size="0.02 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_349_z_pos" type="box" pos="6.5 0.61625 0.002" size="0.02 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_350_z_pos" type="box" pos="6.5 0.6275 0.002" size="0.02 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_351_z_pos" type="box" pos="6.5 0.66625 0.002" size="0.02 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_352_z_pos" type="box" pos="6.5 0.8275 0.002" size="0.02 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_353_z_pos" type="box" pos="6.5 1 0.002" size="0.02 0.0425 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_354_z_pos" type="box" pos="6.5 1.1725 0.002" size="0.02 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_355_z_pos" type="box" pos="6.5 1.33375 0.002" size="0.02 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_356_z_pos" type="box" pos="6.5 1.3725 0.002" size="0.02 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_357_z_pos" type="box" pos="6.5 1.38375 0.002" size="0.02 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_358_z_pos" type="box" pos="6.5 1.42625 0.002" size="0.02 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_359_z_pos" type="box" pos="6.5 1.4825 0.002" size="0.02 0.0175 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_360_z_pos" type="box" pos="6.73875 0.5275 0.002" size="0.21875 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_361_z_pos" type="box" pos="6.73875 0.57375 0.002" size="0.21875 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_362_z_pos" type="box" pos="6.73875 0.61625 0.002" size="0.21875 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_363_z_pos" type="box" pos="6.73875 0.6275 0.002" size="0.21875 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_364_z_pos" type="box" pos="6.73875 0.66625 0.002" size="0.21875 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_365_z_pos" type="box" pos="6.73875 0.8275 0.002" size="0.21875 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_366_z_pos" type="box" pos="6.73875 1 0.002" size="0.21875 0.0425 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_367_z_pos" type="box" pos="6.73875 1.1725 0.002" size="0.21875 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_368_z_pos" type="box" pos="6.73875 1.33375 0.002" size="0.21875 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_369_z_pos" type="box" pos="6.73875 1.3725 0.002" size="0.21875 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_370_z_pos" type="box" pos="6.73875 1.38375 0.002" size="0.21875 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_371_z_pos" type="box" pos="6.73875 1.42625 0.002" size="0.21875 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_372_z_pos" type="box" pos="6.73875 1.4825 0.002" size="0.21875 0.0175 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_373_z_pos" type="box" pos="7 0.5275 0.002" size="0.0425 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_374_z_pos" type="box" pos="7 0.6275 0.002" size="0.0425 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_375_z_pos" type="box" pos="7 0.66625 0.002" size="0.0425 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_376_z_pos" type="box" pos="7 0.8275 0.002" size="0.0425 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_377_z_pos" type="box" pos="7 1 0.002" size="0.0425 0.0425 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_378_z_pos" type="box" pos="7 1.1725 0.002" size="0.0425 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_379_z_pos" type="box" pos="7 1.33375 0.002" size="0.0425 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_380_z_pos" type="box" pos="7 1.3725 0.002" size="0.0425 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_381_z_pos" type="box" pos="7 1.4825 0.002" size="0.0425 0.0175 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_382_z_pos" type="box" pos="7.28125 0.5275 0.002" size="0.23875 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_383_z_pos" type="box" pos="7.28125 0.57375 0.002" size="0.23875 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_384_z_pos" type="box" pos="7.28125 0.61625 0.002" size="0.23875 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_385_z_pos" type="box" pos="7.28125 0.6275 0.002" size="0.23875 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_386_z_pos" type="box" pos="7.28125 0.66625 0.002" size="0.23875 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_387_z_pos" type="box" pos="7.28125 0.8275 0.002" size="0.23875 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_388_z_pos" type="box" pos="7.28125 1 0.002" size="0.23875 0.0425 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_389_z_pos" type="box" pos="7.28125 1.1725 0.002" size="0.23875 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_390_z_pos" type="box" pos="7.28125 1.33375 0.002" size="0.23875 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_391_z_pos" type="box" pos="7.28125 1.3725 0.002" size="0.23875 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_392_z_pos" type="box" pos="7.28125 1.38375 0.002" size="0.23875 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_393_z_pos" type="box" pos="7.28125 1.42625 0.002" size="0.23875 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_394_z_pos" type="box" pos="7.28125 1.4825 0.002" size="0.23875 0.0175 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_395_z_pos" type="box" pos="8.01 -0.4225 0.002" size="0.49 0.0775 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_396_z_pos" type="box" pos="8.01 -0.2 0.002" size="0.49 0.145 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_397_z_pos" type="box" pos="8.01 0 0.002" size="0.49 0.055 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_398_z_pos" type="box" pos="8.01 0.2 0.002" size="0.49 0.145 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_399_z_pos" type="box" pos="8.01 0.4125 0.002" size="0.49 0.0675 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_400_z_pos" type="box" pos="8.01 0.49 0.002" size="0.49 0.01 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_401_z_pos" type="box" pos="8.01 0.51 0.002" size="0.49 0.01 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_402_z_pos" type="box" pos="8.01 0.5275 0.002" size="0.49 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_403_z_pos" type="box" pos="8.01 0.57375 0.002" size="0.49 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_404_z_pos" type="box" pos="8.01 0.61625 0.002" size="0.49 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_405_z_pos" type="box" pos="8.01 0.6275 0.002" size="0.49 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_406_z_pos" type="box" pos="8.01 0.66625 0.002" size="0.49 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_407_z_pos" type="box" pos="8.01 0.8275 0.002" size="0.49 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_408_z_pos" type="box" pos="8.01 1 0.002" size="0.49 0.0425 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_409_z_pos" type="box" pos="8.01 1.1725 0.002" size="0.49 0.13 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_410_z_pos" type="box" pos="8.01 1.33375 0.002" size="0.49 0.03125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_411_z_pos" type="box" pos="8.01 1.3725 0.002" size="0.49 0.0075 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_412_z_pos" type="box" pos="8.01 1.38375 0.002" size="0.49 0.00375 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_413_z_pos" type="box" pos="8.01 1.42625 0.002" size="0.49 0.03875 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_414_z_pos" type="box" pos="8.01 1.4825 0.002" size="0.49 0.0175 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_01_stairs_0" type="box" pos="1 0 0.0625" size="0.5 0.5 0.0625" rgba="0.45 0.45 0.45 1" />
+    <geom name="collision_full4_01_stairs_1" type="box" pos="1.125 0 0.1875" size="0.375 0.5 0.0625" rgba="0.45 0.45 0.45 1" />
+    <geom name="collision_full4_01_stairs_2" type="box" pos="1.25 0 0.3125" size="0.25 0.5 0.0625" rgba="0.45 0.45 0.45 1" />
+    <geom name="collision_full4_01_stairs_3" type="box" pos="1.375 0 0.4375" size="0.125 0.5 0.0625" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_01_stairs_0_z_pos" type="box" pos="0.625 0 0.125" size="0.125 0.5 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_01_stairs_0_x_neg" type="box" pos="0.5 0 0.0625" size="0.005 0.5 0.0625" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_01_stairs_0_y_pos" type="box" pos="1 0.5 0.0625" size="0.5 0.005 0.0625" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_01_stairs_0_y_neg" type="box" pos="1 -0.5 0.0625" size="0.5 0.005 0.0625" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_01_stairs_1_z_pos" type="box" pos="0.875 0 0.25" size="0.125 0.5 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_01_stairs_1_x_neg" type="box" pos="0.75 0 0.1875" size="0.005 0.5 0.0625" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_01_stairs_1_y_pos" type="box" pos="1.125 0.5 0.1875" size="0.375 0.005 0.0625" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_01_stairs_1_y_neg" type="box" pos="1.125 -0.5 0.1875" size="0.375 0.005 0.0625" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_01_stairs_2_z_pos" type="box" pos="1.125 0 0.375" size="0.125 0.5 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_01_stairs_2_x_neg" type="box" pos="1 0 0.3125" size="0.005 0.5 0.0625" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_01_stairs_2_y_pos" type="box" pos="1.25 0.5 0.3125" size="0.25 0.005 0.0625" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_01_stairs_2_y_neg" type="box" pos="1.25 -0.5 0.3125" size="0.25 0.005 0.0625" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_01_stairs_3_z_pos" type="box" pos="1.375 0 0.5" size="0.125 0.5 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_01_stairs_3_x_neg" type="box" pos="1.25 0 0.4375" size="0.005 0.5 0.0625" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_01_stairs_3_y_pos" type="box" pos="1.375 0.5 0.4375" size="0.125 0.005 0.0625" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_01_stairs_3_y_neg" type="box" pos="1.375 -0.5 0.4375" size="0.125 0.005 0.0625" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_02_platform" type="box" pos="2 0 0.25" size="0.5 0.5 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_02_platform_z_pos" type="box" pos="2 0 0.5" size="0.5 0.5 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_02_platform_y_pos" type="box" pos="2 0.5 0.25" size="0.5 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_02_platform_y_neg" type="box" pos="2 -0.5 0.25" size="0.5 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_02_platform_x_pos" type="box" pos="2.5 0 0.25" size="0.005 0.5 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_03_stones_zigzag_0" type="box" pos="2.625 0.2 0.25" size="0.125 0.125 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_03_stones_zigzag_0_z_pos" type="box" pos="2.625 0.2 0.5" size="0.125 0.125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_03_stones_zigzag_0_x_neg" type="box" pos="2.5 0.2 0.25" size="0.005 0.125 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_03_stones_zigzag_0_x_pos" type="box" pos="2.75 0.2 0.25" size="0.005 0.125 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_03_stones_zigzag_0_y_pos" type="box" pos="2.625 0.325 0.25" size="0.125 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_03_stones_zigzag_0_y_neg" type="box" pos="2.625 0.075 0.25" size="0.125 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_03_stones_zigzag_1" type="box" pos="2.875 -0.2 0.25" size="0.125 0.125 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_03_stones_zigzag_1_z_pos" type="box" pos="2.875 -0.2 0.5" size="0.125 0.125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_03_stones_zigzag_1_x_neg" type="box" pos="2.75 -0.2 0.25" size="0.005 0.125 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_03_stones_zigzag_1_x_pos" type="box" pos="3 -0.2 0.25" size="0.005 0.125 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_03_stones_zigzag_1_y_pos" type="box" pos="2.875 -0.075 0.25" size="0.125 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_03_stones_zigzag_1_y_neg" type="box" pos="2.875 -0.325 0.25" size="0.125 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_03_stones_zigzag_2" type="box" pos="3.125 0.2 0.25" size="0.125 0.125 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_03_stones_zigzag_2_z_pos" type="box" pos="3.125 0.2 0.5" size="0.125 0.125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_03_stones_zigzag_2_x_neg" type="box" pos="3 0.2 0.25" size="0.005 0.125 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_03_stones_zigzag_2_x_pos" type="box" pos="3.25 0.2 0.25" size="0.005 0.125 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_03_stones_zigzag_2_y_pos" type="box" pos="3.125 0.325 0.25" size="0.125 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_03_stones_zigzag_2_y_neg" type="box" pos="3.125 0.075 0.25" size="0.125 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_03_stones_zigzag_3" type="box" pos="3.375 -0.2 0.25" size="0.125 0.125 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_03_stones_zigzag_3_z_pos" type="box" pos="3.375 -0.2 0.5" size="0.125 0.125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_03_stones_zigzag_3_x_neg" type="box" pos="3.25 -0.2 0.25" size="0.005 0.125 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_03_stones_zigzag_3_x_pos" type="box" pos="3.5 -0.2 0.25" size="0.005 0.125 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_03_stones_zigzag_3_y_pos" type="box" pos="3.375 -0.075 0.25" size="0.125 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_03_stones_zigzag_3_y_neg" type="box" pos="3.375 -0.325 0.25" size="0.125 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_04_platform" type="box" pos="4 0 0.25" size="0.5 0.5 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_04_platform_z_pos" type="box" pos="4 0 0.5" size="0.5 0.5 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_04_platform_y_pos" type="box" pos="4 0.5 0.25" size="0.5 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_04_platform_y_neg" type="box" pos="4 -0.5 0.25" size="0.5 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_04_platform_x_neg" type="box" pos="3.5 0 0.25" size="0.005 0.5 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_0" type="box" pos="4.59999 0 0.25" size="0.099995 0.5 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_0_z_pos" type="box" pos="4.59999 0 0.5" size="0.099995 0.5 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_1" type="box" pos="5.40001 0 0.25" size="0.099995 0.5 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_1_z_pos" type="box" pos="5.40001 0 0.5" size="0.099995 0.5 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_2" type="box" pos="4.70937 -0.352203 0.25" size="0.009375 0.147797 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_2_z_pos" type="box" pos="4.70937 -0.352203 0.5" size="0.009375 0.147797 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_3" type="box" pos="4.70937 0.252203 0.25" size="0.009375 0.247797 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_3_z_pos" type="box" pos="4.70937 0.252203 0.5" size="0.009375 0.247797 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_4" type="box" pos="4.72813 -0.372623 0.25" size="0.009375 0.127377 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_4_z_pos" type="box" pos="4.72813 -0.372623 0.5" size="0.009375 0.127377 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_5" type="box" pos="4.72813 0.272623 0.25" size="0.009375 0.227377 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_5_z_pos" type="box" pos="4.72813 0.272623 0.5" size="0.009375 0.227377 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_6" type="box" pos="4.74687 -0.387449 0.25" size="0.009375 0.112551 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_6_z_pos" type="box" pos="4.74687 -0.387449 0.5" size="0.009375 0.112551 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_7" type="box" pos="4.74687 0.287449 0.25" size="0.009375 0.212551 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_7_z_pos" type="box" pos="4.74687 0.287449 0.5" size="0.009375 0.212551 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_8" type="box" pos="4.76562 -0.399221 0.25" size="0.009375 0.100779 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_8_z_pos" type="box" pos="4.76562 -0.399221 0.5" size="0.009375 0.100779 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_9" type="box" pos="4.76562 0.299221 0.25" size="0.009375 0.200779 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_9_z_pos" type="box" pos="4.76562 0.299221 0.5" size="0.009375 0.200779 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_10" type="box" pos="4.78438 -0.408933 0.25" size="0.009375 0.0910673 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_10_z_pos" type="box" pos="4.78438 -0.408933 0.5" size="0.009375 0.0910673 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_11" type="box" pos="4.78438 0.308933 0.25" size="0.009375 0.191067 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_11_z_pos" type="box" pos="4.78438 0.308933 0.5" size="0.009375 0.191067 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_12" type="box" pos="4.80312 -0.417099 0.25" size="0.009375 0.0829013 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_12_z_pos" type="box" pos="4.80312 -0.417099 0.5" size="0.009375 0.0829013 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_13" type="box" pos="4.80312 0.317099 0.25" size="0.009375 0.182901 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_13_z_pos" type="box" pos="4.80312 0.317099 0.5" size="0.009375 0.182901 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_14" type="box" pos="4.82188 -0.424025 0.25" size="0.009375 0.0759754 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_14_z_pos" type="box" pos="4.82188 -0.424025 0.5" size="0.009375 0.0759754 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_15" type="box" pos="4.82188 0.324025 0.25" size="0.009375 0.175975 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_15_z_pos" type="box" pos="4.82188 0.324025 0.5" size="0.009375 0.175975 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_16" type="box" pos="4.84062 -0.429909 0.25" size="0.009375 0.0700912 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_16_z_pos" type="box" pos="4.84062 -0.429909 0.5" size="0.009375 0.0700912 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_17" type="box" pos="4.84062 0.329909 0.25" size="0.009375 0.170091 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_17_z_pos" type="box" pos="4.84062 0.329909 0.5" size="0.009375 0.170091 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_18" type="box" pos="4.85938 -0.434888 0.25" size="0.009375 0.0651122 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_18_z_pos" type="box" pos="4.85938 -0.434888 0.5" size="0.009375 0.0651122 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_19" type="box" pos="4.85938 0.334888 0.25" size="0.009375 0.165112 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_19_z_pos" type="box" pos="4.85938 0.334888 0.5" size="0.009375 0.165112 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_20" type="box" pos="4.87813 -0.439059 0.25" size="0.009375 0.0609413 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_20_z_pos" type="box" pos="4.87813 -0.439059 0.5" size="0.009375 0.0609413 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_21" type="box" pos="4.87813 0.339059 0.25" size="0.009375 0.160941 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_21_z_pos" type="box" pos="4.87813 0.339059 0.5" size="0.009375 0.160941 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_22" type="box" pos="4.89687 -0.442493 0.25" size="0.009375 0.0575073 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_22_z_pos" type="box" pos="4.89687 -0.442493 0.5" size="0.009375 0.0575073 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_23" type="box" pos="4.89687 0.342493 0.25" size="0.009375 0.157507 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_23_z_pos" type="box" pos="4.89687 0.342493 0.5" size="0.009375 0.157507 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_24" type="box" pos="4.91563 -0.445242 0.25" size="0.009375 0.0547581 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_24_z_pos" type="box" pos="4.91563 -0.445242 0.5" size="0.009375 0.0547581 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_25" type="box" pos="4.91563 0.345242 0.25" size="0.009375 0.154758 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_25_z_pos" type="box" pos="4.91563 0.345242 0.5" size="0.009375 0.154758 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_26" type="box" pos="4.93437 -0.447345 0.25" size="0.009375 0.0526553 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_26_z_pos" type="box" pos="4.93437 -0.447345 0.5" size="0.009375 0.0526553 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_27" type="box" pos="4.93437 0.347345 0.25" size="0.009375 0.152655 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_27_z_pos" type="box" pos="4.93437 0.347345 0.5" size="0.009375 0.152655 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_28" type="box" pos="4.95312 -0.448829 0.25" size="0.009375 0.0511715 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_28_z_pos" type="box" pos="4.95312 -0.448829 0.5" size="0.009375 0.0511715 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_29" type="box" pos="4.95312 0.348829 0.25" size="0.009375 0.151171 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_29_z_pos" type="box" pos="4.95312 0.348829 0.5" size="0.009375 0.151171 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_30" type="box" pos="4.97188 -0.449712 0.25" size="0.009375 0.0502883 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_30_z_pos" type="box" pos="4.97188 -0.449712 0.5" size="0.009375 0.0502883 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_31" type="box" pos="4.97188 0.349712 0.25" size="0.009375 0.150288 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_31_z_pos" type="box" pos="4.97188 0.349712 0.5" size="0.009375 0.150288 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_32" type="box" pos="4.99062 -0.450005 0.25" size="0.009375 0.049995 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_32_z_pos" type="box" pos="4.99062 -0.450005 0.5" size="0.009375 0.049995 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_33" type="box" pos="4.99062 0.350005 0.25" size="0.009375 0.149995 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_33_z_pos" type="box" pos="4.99062 0.350005 0.5" size="0.009375 0.149995 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_34" type="box" pos="5.00938 -0.450005 0.25" size="0.009375 0.049995 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_34_z_pos" type="box" pos="5.00938 -0.450005 0.5" size="0.009375 0.049995 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_35" type="box" pos="5.00938 0.350005 0.25" size="0.009375 0.149995 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_35_z_pos" type="box" pos="5.00938 0.350005 0.5" size="0.009375 0.149995 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_36" type="box" pos="5.02812 -0.449712 0.25" size="0.009375 0.0502883 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_36_z_pos" type="box" pos="5.02812 -0.449712 0.5" size="0.009375 0.0502883 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_37" type="box" pos="5.02812 0.349712 0.25" size="0.009375 0.150288 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_37_z_pos" type="box" pos="5.02812 0.349712 0.5" size="0.009375 0.150288 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_38" type="box" pos="5.04688 -0.448829 0.25" size="0.009375 0.0511715 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_38_z_pos" type="box" pos="5.04688 -0.448829 0.5" size="0.009375 0.0511715 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_39" type="box" pos="5.04688 0.348829 0.25" size="0.009375 0.151171 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_39_z_pos" type="box" pos="5.04688 0.348829 0.5" size="0.009375 0.151171 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_40" type="box" pos="5.06563 -0.447345 0.25" size="0.009375 0.0526553 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_40_z_pos" type="box" pos="5.06563 -0.447345 0.5" size="0.009375 0.0526553 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_41" type="box" pos="5.06563 0.347345 0.25" size="0.009375 0.152655 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_41_z_pos" type="box" pos="5.06563 0.347345 0.5" size="0.009375 0.152655 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_42" type="box" pos="5.08437 -0.445242 0.25" size="0.009375 0.0547581 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_42_z_pos" type="box" pos="5.08437 -0.445242 0.5" size="0.009375 0.0547581 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_43" type="box" pos="5.08437 0.345242 0.25" size="0.009375 0.154758 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_43_z_pos" type="box" pos="5.08437 0.345242 0.5" size="0.009375 0.154758 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_44" type="box" pos="5.10313 -0.442493 0.25" size="0.009375 0.0575073 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_44_z_pos" type="box" pos="5.10313 -0.442493 0.5" size="0.009375 0.0575073 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_45" type="box" pos="5.10313 0.342493 0.25" size="0.009375 0.157507 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_45_z_pos" type="box" pos="5.10313 0.342493 0.5" size="0.009375 0.157507 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_46" type="box" pos="5.12187 -0.439059 0.25" size="0.009375 0.0609413 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_46_z_pos" type="box" pos="5.12187 -0.439059 0.5" size="0.009375 0.0609413 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_47" type="box" pos="5.12187 0.339059 0.25" size="0.009375 0.160941 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_47_z_pos" type="box" pos="5.12187 0.339059 0.5" size="0.009375 0.160941 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_48" type="box" pos="5.14062 -0.434888 0.25" size="0.009375 0.0651122 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_48_z_pos" type="box" pos="5.14062 -0.434888 0.5" size="0.009375 0.0651122 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_49" type="box" pos="5.14062 0.334888 0.25" size="0.009375 0.165112 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_49_z_pos" type="box" pos="5.14062 0.334888 0.5" size="0.009375 0.165112 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_50" type="box" pos="5.15938 -0.429909 0.25" size="0.009375 0.0700912 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_50_z_pos" type="box" pos="5.15938 -0.429909 0.5" size="0.009375 0.0700912 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_51" type="box" pos="5.15938 0.329909 0.25" size="0.009375 0.170091 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_51_z_pos" type="box" pos="5.15938 0.329909 0.5" size="0.009375 0.170091 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_52" type="box" pos="5.17812 -0.424025 0.25" size="0.009375 0.0759754 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_52_z_pos" type="box" pos="5.17812 -0.424025 0.5" size="0.009375 0.0759754 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_53" type="box" pos="5.17812 0.324025 0.25" size="0.009375 0.175975 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_53_z_pos" type="box" pos="5.17812 0.324025 0.5" size="0.009375 0.175975 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_54" type="box" pos="5.19688 -0.417099 0.25" size="0.009375 0.0829013 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_54_z_pos" type="box" pos="5.19688 -0.417099 0.5" size="0.009375 0.0829013 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_55" type="box" pos="5.19688 0.317099 0.25" size="0.009375 0.182901 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_55_z_pos" type="box" pos="5.19688 0.317099 0.5" size="0.009375 0.182901 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_56" type="box" pos="5.21562 -0.408933 0.25" size="0.009375 0.0910673 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_56_z_pos" type="box" pos="5.21562 -0.408933 0.5" size="0.009375 0.0910673 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_57" type="box" pos="5.21562 0.308933 0.25" size="0.009375 0.191067 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_57_z_pos" type="box" pos="5.21562 0.308933 0.5" size="0.009375 0.191067 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_58" type="box" pos="5.23438 -0.399221 0.25" size="0.009375 0.100779 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_58_z_pos" type="box" pos="5.23438 -0.399221 0.5" size="0.009375 0.100779 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_59" type="box" pos="5.23438 0.299221 0.25" size="0.009375 0.200779 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_59_z_pos" type="box" pos="5.23438 0.299221 0.5" size="0.009375 0.200779 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_60" type="box" pos="5.25313 -0.387449 0.25" size="0.009375 0.112551 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_60_z_pos" type="box" pos="5.25313 -0.387449 0.5" size="0.009375 0.112551 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_61" type="box" pos="5.25313 0.287449 0.25" size="0.009375 0.212551 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_61_z_pos" type="box" pos="5.25313 0.287449 0.5" size="0.009375 0.212551 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_62" type="box" pos="5.27187 -0.372623 0.25" size="0.009375 0.127377 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_62_z_pos" type="box" pos="5.27187 -0.372623 0.5" size="0.009375 0.127377 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_63" type="box" pos="5.27187 0.272623 0.25" size="0.009375 0.227377 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_63_z_pos" type="box" pos="5.27187 0.272623 0.5" size="0.009375 0.227377 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_64" type="box" pos="5.29063 -0.352203 0.25" size="0.009375 0.147797 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_64_z_pos" type="box" pos="5.29063 -0.352203 0.5" size="0.009375 0.147797 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_05_hole_floor_65" type="box" pos="5.29063 0.252203 0.25" size="0.009375 0.247797 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_05_hole_floor_65_z_pos" type="box" pos="5.29063 0.252203 0.5" size="0.009375 0.247797 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_outer_y_pos" type="box" pos="5 0.5 0.25" size="0.5 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_outer_y_neg" type="box" pos="5 -0.5 0.25" size="0.5 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_pos_0" type="box" pos="4.70937 0.00440558 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_neg_0" type="box" pos="4.70937 -0.204406 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_pos_1" type="box" pos="4.72813 0.0452469 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_neg_1" type="box" pos="4.72813 -0.245247 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_pos_2" type="box" pos="4.74687 0.0748984 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_neg_2" type="box" pos="4.74687 -0.274898 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_pos_3" type="box" pos="4.76562 0.0984413 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_neg_3" type="box" pos="4.76562 -0.298441 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_pos_4" type="box" pos="4.78438 0.117865 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_neg_4" type="box" pos="4.78438 -0.317865 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_pos_5" type="box" pos="4.80312 0.134197 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_neg_5" type="box" pos="4.80312 -0.334197 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_pos_6" type="box" pos="4.82188 0.148049 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_neg_6" type="box" pos="4.82188 -0.348049 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_pos_7" type="box" pos="4.84062 0.159818 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_neg_7" type="box" pos="4.84062 -0.359818 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_pos_8" type="box" pos="4.85938 0.169776 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_neg_8" type="box" pos="4.85938 -0.369776 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_pos_9" type="box" pos="4.87813 0.178117 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_neg_9" type="box" pos="4.87813 -0.378117 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_pos_10" type="box" pos="4.89687 0.184985 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_neg_10" type="box" pos="4.89687 -0.384985 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_pos_11" type="box" pos="4.91563 0.190484 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_neg_11" type="box" pos="4.91563 -0.390484 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_pos_12" type="box" pos="4.93437 0.194689 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_neg_12" type="box" pos="4.93437 -0.394689 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_pos_13" type="box" pos="4.95312 0.197657 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_neg_13" type="box" pos="4.95312 -0.397657 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_pos_14" type="box" pos="4.97188 0.199423 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_neg_14" type="box" pos="4.97188 -0.399423 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_pos_15" type="box" pos="4.99062 0.20001 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_neg_15" type="box" pos="4.99062 -0.40001 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_pos_16" type="box" pos="5.00938 0.20001 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_neg_16" type="box" pos="5.00938 -0.40001 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_pos_17" type="box" pos="5.02812 0.199423 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_neg_17" type="box" pos="5.02812 -0.399423 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_pos_18" type="box" pos="5.04688 0.197657 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_neg_18" type="box" pos="5.04688 -0.397657 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_pos_19" type="box" pos="5.06563 0.194689 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_neg_19" type="box" pos="5.06563 -0.394689 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_pos_20" type="box" pos="5.08437 0.190484 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_neg_20" type="box" pos="5.08437 -0.390484 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_pos_21" type="box" pos="5.10313 0.184985 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_neg_21" type="box" pos="5.10313 -0.384985 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_pos_22" type="box" pos="5.12187 0.178117 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_neg_22" type="box" pos="5.12187 -0.378117 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_pos_23" type="box" pos="5.14062 0.169776 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_neg_23" type="box" pos="5.14062 -0.369776 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_pos_24" type="box" pos="5.15938 0.159818 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_neg_24" type="box" pos="5.15938 -0.359818 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_pos_25" type="box" pos="5.17812 0.148049 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_neg_25" type="box" pos="5.17812 -0.348049 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_pos_26" type="box" pos="5.19688 0.134197 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_neg_26" type="box" pos="5.19688 -0.334197 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_pos_27" type="box" pos="5.21562 0.117865 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_neg_27" type="box" pos="5.21562 -0.317865 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_pos_28" type="box" pos="5.23438 0.0984413 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_neg_28" type="box" pos="5.23438 -0.298441 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_pos_29" type="box" pos="5.25313 0.0748984 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_neg_29" type="box" pos="5.25313 -0.274898 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_pos_30" type="box" pos="5.27187 0.0452469 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_neg_30" type="box" pos="5.27187 -0.245247 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_pos_31" type="box" pos="5.29063 0.00440558 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_y_neg_31" type="box" pos="5.29063 -0.204406 0.25" size="0.009375 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_neg_end" type="box" pos="4.7 -0.1 0.25" size="0.005 0.104406 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_pos_end" type="box" pos="5.3 -0.1 0.25" size="0.005 0.104406 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_1_y_pos" type="box" pos="4.71875 0.0248262 0.25" size="0.005 0.0204206 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_1_y_neg" type="box" pos="4.71875 -0.224826 0.25" size="0.005 0.0204206 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_2_y_pos" type="box" pos="4.7375 0.0600726 0.25" size="0.005 0.0148257 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_2_y_neg" type="box" pos="4.7375 -0.260073 0.25" size="0.005 0.0148257 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_3_y_pos" type="box" pos="4.75625 0.0866699 0.25" size="0.005 0.0117715 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_3_y_neg" type="box" pos="4.75625 -0.28667 0.25" size="0.005 0.0117715 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_4_y_pos" type="box" pos="4.775 0.108153 0.25" size="0.005 0.00971198 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_4_y_neg" type="box" pos="4.775 -0.308153 0.25" size="0.005 0.00971198 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_5_y_pos" type="box" pos="4.79375 0.126031 0.25" size="0.005 0.00816606 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_5_y_neg" type="box" pos="4.79375 -0.326031 0.25" size="0.005 0.00816606 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_6_y_pos" type="box" pos="4.8125 0.141123 0.25" size="0.005 0.00692588 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_6_y_neg" type="box" pos="4.8125 -0.341123 0.25" size="0.005 0.00692588 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_7_y_pos" type="box" pos="4.83125 0.153933 0.25" size="0.005 0.00588422 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_7_y_neg" type="box" pos="4.83125 -0.353933 0.25" size="0.005 0.00588422 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_8_y_pos" type="box" pos="4.85 0.164797 0.25" size="0.005 0.00497895 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_8_y_neg" type="box" pos="4.85 -0.364797 0.25" size="0.005 0.00497895 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_9_y_pos" type="box" pos="4.86875 0.173946 0.25" size="0.005 0.00417096 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_9_y_neg" type="box" pos="4.86875 -0.373946 0.25" size="0.005 0.00417096 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_10_y_pos" type="box" pos="4.8875 0.181551 0.25" size="0.005 0.00343394 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_10_y_neg" type="box" pos="4.8875 -0.381551 0.25" size="0.005 0.00343394 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_11_y_pos" type="box" pos="4.90625 0.187735 0.25" size="0.005 0.00274921 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_11_y_neg" type="box" pos="4.90625 -0.387735 0.25" size="0.005 0.00274921 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_12_y_pos" type="box" pos="4.925 0.192587 0.25" size="0.005 0.00210281 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_12_y_neg" type="box" pos="4.925 -0.392587 0.25" size="0.005 0.00210281 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_13_y_pos" type="box" pos="4.94375 0.196173 0.25" size="0.005 0.00148382 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_13_y_neg" type="box" pos="4.94375 -0.396173 0.25" size="0.005 0.00148382 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_14_y_pos" type="box" pos="4.9625 0.19854 0.25" size="0.005 0.000883233 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_14_y_neg" type="box" pos="4.9625 -0.39854 0.25" size="0.005 0.000883233 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_15_y_pos" type="box" pos="4.98125 0.199717 0.25" size="0.005 0.000293255 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_15_y_neg" type="box" pos="4.98125 -0.399717 0.25" size="0.005 0.000293255 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_17_y_pos" type="box" pos="5.01875 0.199717 0.25" size="0.005 0.000293255 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_17_y_neg" type="box" pos="5.01875 -0.399717 0.25" size="0.005 0.000293255 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_18_y_pos" type="box" pos="5.0375 0.19854 0.25" size="0.005 0.000883233 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_18_y_neg" type="box" pos="5.0375 -0.39854 0.25" size="0.005 0.000883233 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_19_y_pos" type="box" pos="5.05625 0.196173 0.25" size="0.005 0.00148382 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_19_y_neg" type="box" pos="5.05625 -0.396173 0.25" size="0.005 0.00148382 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_20_y_pos" type="box" pos="5.075 0.192587 0.25" size="0.005 0.00210281 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_20_y_neg" type="box" pos="5.075 -0.392587 0.25" size="0.005 0.00210281 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_21_y_pos" type="box" pos="5.09375 0.187735 0.25" size="0.005 0.00274921 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_21_y_neg" type="box" pos="5.09375 -0.387735 0.25" size="0.005 0.00274921 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_22_y_pos" type="box" pos="5.1125 0.181551 0.25" size="0.005 0.00343394 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_22_y_neg" type="box" pos="5.1125 -0.381551 0.25" size="0.005 0.00343394 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_23_y_pos" type="box" pos="5.13125 0.173946 0.25" size="0.005 0.00417096 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_23_y_neg" type="box" pos="5.13125 -0.373946 0.25" size="0.005 0.00417096 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_24_y_pos" type="box" pos="5.15 0.164797 0.25" size="0.005 0.00497895 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_24_y_neg" type="box" pos="5.15 -0.364797 0.25" size="0.005 0.00497895 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_25_y_pos" type="box" pos="5.16875 0.153933 0.25" size="0.005 0.00588422 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_25_y_neg" type="box" pos="5.16875 -0.353933 0.25" size="0.005 0.00588422 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_26_y_pos" type="box" pos="5.1875 0.141123 0.25" size="0.005 0.00692588 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_26_y_neg" type="box" pos="5.1875 -0.341123 0.25" size="0.005 0.00692588 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_27_y_pos" type="box" pos="5.20625 0.126031 0.25" size="0.005 0.00816606 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_27_y_neg" type="box" pos="5.20625 -0.326031 0.25" size="0.005 0.00816606 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_28_y_pos" type="box" pos="5.225 0.108153 0.25" size="0.005 0.00971198 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_28_y_neg" type="box" pos="5.225 -0.308153 0.25" size="0.005 0.00971198 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_29_y_pos" type="box" pos="5.24375 0.0866699 0.25" size="0.005 0.0117715 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_29_y_neg" type="box" pos="5.24375 -0.28667 0.25" size="0.005 0.0117715 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_30_y_pos" type="box" pos="5.2625 0.0600726 0.25" size="0.005 0.0148257 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_30_y_neg" type="box" pos="5.2625 -0.260073 0.25" size="0.005 0.0148257 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_31_y_pos" type="box" pos="5.28125 0.0248262 0.25" size="0.005 0.0204206 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_05_hole_inner_x_step_31_y_neg" type="box" pos="5.28125 -0.224826 0.25" size="0.005 0.0204206 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_06_platform" type="box" pos="6 0 0.25" size="0.5 0.5 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_full4_06_platform_z_pos" type="box" pos="6 0 0.5" size="0.5 0.5 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_06_platform_y_pos" type="box" pos="6 0.5 0.25" size="0.5 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_full4_06_platform_y_neg" type="box" pos="6 -0.5 0.25" size="0.5 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_full4_07_downslope" type="box" pos="6.98882 0 0.227639" size="0.559017 0.5 0.025" rgba="0.45 0.45 0.45 1" euler="0 0.463648 0" />
+    <geom name="obstacle_full4_07_downslope_wedge" type="mesh" mesh="terrain_wedge_1" pos="7 0 0" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <body name="terrain_tile_full4_10_limbo" pos="7 1 0" euler="0 0 3.14159">
+      <geom name="collision_full4_10_limbo_post_0" type="box" pos="0 -0.4225 0.525" size="0.0225 0.0225 0.525" rgba="0.45 0.45 0.45 1" />
+      <geom name="obstacle_full4_10_limbo_post_0_z_pos" type="box" pos="0 -0.4225 1.05" size="0.0225 0.0225 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_10_limbo_post_0_x_pos" type="box" pos="0.0225 -0.4225 0.525" size="0.005 0.0225 0.525" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_10_limbo_post_0_x_neg" type="box" pos="-0.0225 -0.4225 0.525" size="0.005 0.0225 0.525" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_10_limbo_post_0_y_pos" type="box" pos="0 -0.4 0.525" size="0.0225 0.005 0.525" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_10_limbo_post_0_y_neg" type="box" pos="0 -0.445 0.525" size="0.0225 0.005 0.525" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="collision_full4_10_limbo_post_1" type="box" pos="0 0.4225 0.525" size="0.0225 0.0225 0.525" rgba="0.45 0.45 0.45 1" />
+      <geom name="obstacle_full4_10_limbo_post_1_z_pos" type="box" pos="0 0.4225 1.05" size="0.0225 0.0225 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_10_limbo_post_1_x_pos" type="box" pos="0.0225 0.4225 0.525" size="0.005 0.0225 0.525" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_10_limbo_post_1_x_neg" type="box" pos="-0.0225 0.4225 0.525" size="0.005 0.0225 0.525" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_10_limbo_post_1_y_pos" type="box" pos="0 0.445 0.525" size="0.0225 0.005 0.525" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_10_limbo_post_1_y_neg" type="box" pos="0 0.4 0.525" size="0.0225 0.005 0.525" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="collision_full4_10_limbo_top" type="box" pos="0 0 1.05" size="0.0225 0.445 0.0225" rgba="0.45 0.45 0.45 1" />
+      <geom name="obstacle_full4_10_limbo_top_z_pos" type="box" pos="0 0 1.0725" size="0.0225 0.445 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_10_limbo_top_x_pos" type="box" pos="0.0225 0 1.05" size="0.005 0.445 0.0225" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_10_limbo_top_x_neg" type="box" pos="-0.0225 0 1.05" size="0.005 0.445 0.0225" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_10_limbo_top_y_pos" type="box" pos="0 0.445 1.05" size="0.0225 0.005 0.0225" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_10_limbo_top_y_neg" type="box" pos="0 -0.445 1.05" size="0.0225 0.005 0.0225" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    </body>
+    <body name="terrain_tile_full4_12_hurdles" pos="5 1 0" euler="0 0 3.14159">
+      <geom name="collision_full4_12_hurdles_0" type="box" pos="-0.35 0 0.1205" size="0.009 0.5 0.1205" rgba="0.45 0.45 0.45 1" />
+      <geom name="obstacle_full4_12_hurdles_0_z_pos" type="box" pos="-0.35 0 0.241" size="0.009 0.5 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_12_hurdles_0_z_neg" type="box" pos="-0.35 0 0" size="0.009 0.5 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_12_hurdles_0_x_pos" type="box" pos="-0.341 0 0.1205" size="0.005 0.5 0.1205" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_12_hurdles_0_x_neg" type="box" pos="-0.359 0 0.1205" size="0.005 0.5 0.1205" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_12_hurdles_0_y_pos" type="box" pos="-0.35 0.5 0.1205" size="0.009 0.005 0.1205" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_12_hurdles_0_y_neg" type="box" pos="-0.35 -0.5 0.1205" size="0.009 0.005 0.1205" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="collision_full4_12_hurdles_0_top" type="box" pos="-0.35 0 0.241" size="0.025 0.5 0.009" rgba="0.45 0.45 0.45 1" />
+      <geom name="obstacle_full4_12_hurdles_0_top_z_pos" type="box" pos="-0.35 0 0.25" size="0.025 0.5 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_12_hurdles_0_top_z_neg" type="box" pos="-0.35 0 0.232" size="0.025 0.5 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_12_hurdles_0_top_x_pos" type="box" pos="-0.325 0 0.241" size="0.005 0.5 0.009" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_12_hurdles_0_top_x_neg" type="box" pos="-0.375 0 0.241" size="0.005 0.5 0.009" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_12_hurdles_0_top_y_pos" type="box" pos="-0.35 0.5 0.241" size="0.025 0.005 0.009" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_12_hurdles_0_top_y_neg" type="box" pos="-0.35 -0.5 0.241" size="0.025 0.005 0.009" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="collision_full4_12_hurdles_1" type="box" pos="0.35 0 0.1205" size="0.009 0.5 0.1205" rgba="0.45 0.45 0.45 1" />
+      <geom name="obstacle_full4_12_hurdles_1_z_pos" type="box" pos="0.35 0 0.241" size="0.009 0.5 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_12_hurdles_1_z_neg" type="box" pos="0.35 0 0" size="0.009 0.5 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_12_hurdles_1_x_pos" type="box" pos="0.359 0 0.1205" size="0.005 0.5 0.1205" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_12_hurdles_1_x_neg" type="box" pos="0.341 0 0.1205" size="0.005 0.5 0.1205" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_12_hurdles_1_y_pos" type="box" pos="0.35 0.5 0.1205" size="0.009 0.005 0.1205" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_12_hurdles_1_y_neg" type="box" pos="0.35 -0.5 0.1205" size="0.009 0.005 0.1205" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="collision_full4_12_hurdles_1_top" type="box" pos="0.35 0 0.241" size="0.025 0.5 0.009" rgba="0.45 0.45 0.45 1" />
+      <geom name="obstacle_full4_12_hurdles_1_top_z_pos" type="box" pos="0.35 0 0.25" size="0.025 0.5 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_12_hurdles_1_top_z_neg" type="box" pos="0.35 0 0.232" size="0.025 0.5 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_12_hurdles_1_top_x_pos" type="box" pos="0.375 0 0.241" size="0.005 0.5 0.009" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_12_hurdles_1_top_x_neg" type="box" pos="0.325 0 0.241" size="0.005 0.5 0.009" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_12_hurdles_1_top_y_pos" type="box" pos="0.35 0.5 0.241" size="0.025 0.005 0.009" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_12_hurdles_1_top_y_neg" type="box" pos="0.35 -0.5 0.241" size="0.025 0.005 0.009" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    </body>
+    <body name="terrain_tile_full4_14_pillars" pos="3 1 0" euler="0 0 3.14159">
+      <geom name="collision_full4_14_pillars_0" type="box" pos="0 -0.345 0.75" size="0.0225 0.0225 0.75" rgba="0.45 0.45 0.45 1" />
+      <geom name="obstacle_full4_14_pillars_0_z_pos" type="box" pos="0 -0.345 1.5" size="0.0225 0.0225 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_14_pillars_0_x_pos" type="box" pos="0.0225 -0.345 0.75" size="0.005 0.0225 0.75" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_14_pillars_0_x_neg" type="box" pos="-0.0225 -0.345 0.75" size="0.005 0.0225 0.75" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_14_pillars_0_y_pos" type="box" pos="0 -0.3225 0.75" size="0.0225 0.005 0.75" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_14_pillars_0_y_neg" type="box" pos="0 -0.3675 0.75" size="0.0225 0.005 0.75" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="collision_full4_14_pillars_1" type="box" pos="0 0 0.75" size="0.0225 0.0225 0.75" rgba="0.45 0.45 0.45 1" />
+      <geom name="obstacle_full4_14_pillars_1_z_pos" type="box" pos="0 0 1.5" size="0.0225 0.0225 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_14_pillars_1_x_pos" type="box" pos="0.0225 0 0.75" size="0.005 0.0225 0.75" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_14_pillars_1_x_neg" type="box" pos="-0.0225 0 0.75" size="0.005 0.0225 0.75" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_14_pillars_1_y_pos" type="box" pos="0 0.0225 0.75" size="0.0225 0.005 0.75" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_14_pillars_1_y_neg" type="box" pos="0 -0.0225 0.75" size="0.0225 0.005 0.75" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="collision_full4_14_pillars_2" type="box" pos="0 0.345 0.75" size="0.0225 0.0225 0.75" rgba="0.45 0.45 0.45 1" />
+      <geom name="obstacle_full4_14_pillars_2_z_pos" type="box" pos="0 0.345 1.5" size="0.0225 0.0225 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_14_pillars_2_x_pos" type="box" pos="0.0225 0.345 0.75" size="0.005 0.0225 0.75" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_14_pillars_2_x_neg" type="box" pos="-0.0225 0.345 0.75" size="0.005 0.0225 0.75" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_14_pillars_2_y_pos" type="box" pos="0 0.3675 0.75" size="0.0225 0.005 0.75" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_14_pillars_2_y_neg" type="box" pos="0 0.3225 0.75" size="0.0225 0.005 0.75" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    </body>
+    <body name="terrain_tile_full4_16_door" pos="1 1 0" euler="0 0 3.14159">
+      <geom name="collision_full4_16_door_post_0" type="box" pos="0 -0.3225 0.6" size="0.0225 0.0225 0.6" rgba="0.45 0.45 0.45 1" />
+      <geom name="obstacle_full4_16_door_post_0_z_pos" type="box" pos="0 -0.3225 1.2" size="0.0225 0.0225 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_16_door_post_0_x_pos" type="box" pos="0.0225 -0.3225 0.6" size="0.005 0.0225 0.6" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_16_door_post_0_x_neg" type="box" pos="-0.0225 -0.3225 0.6" size="0.005 0.0225 0.6" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_16_door_post_0_y_pos" type="box" pos="0 -0.3 0.6" size="0.0225 0.005 0.6" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_16_door_post_0_y_neg" type="box" pos="0 -0.345 0.6" size="0.0225 0.005 0.6" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="collision_full4_16_door_post_1" type="box" pos="0 0.3225 0.6" size="0.0225 0.0225 0.6" rgba="0.45 0.45 0.45 1" />
+      <geom name="obstacle_full4_16_door_post_1_z_pos" type="box" pos="0 0.3225 1.2" size="0.0225 0.0225 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_16_door_post_1_x_pos" type="box" pos="0.0225 0.3225 0.6" size="0.005 0.0225 0.6" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_16_door_post_1_x_neg" type="box" pos="-0.0225 0.3225 0.6" size="0.005 0.0225 0.6" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_16_door_post_1_y_pos" type="box" pos="0 0.345 0.6" size="0.0225 0.005 0.6" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_16_door_post_1_y_neg" type="box" pos="0 0.3 0.6" size="0.0225 0.005 0.6" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="collision_full4_16_door_top" type="box" pos="0 0 1.2225" size="0.0225 0.345 0.0225" rgba="0.45 0.45 0.45 1" />
+      <geom name="obstacle_full4_16_door_top_z_pos" type="box" pos="0 0 1.245" size="0.0225 0.345 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_16_door_top_x_pos" type="box" pos="0.0225 0 1.2225" size="0.005 0.345 0.0225" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_16_door_top_x_neg" type="box" pos="-0.0225 0 1.2225" size="0.005 0.345 0.0225" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_16_door_top_y_pos" type="box" pos="0 0.345 1.2225" size="0.0225 0.005 0.0225" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_16_door_top_y_neg" type="box" pos="0 -0.345 1.2225" size="0.0225 0.005 0.0225" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="collision_full4_16_door_bottom" type="box" pos="0 0 0.1125" size="0.0225 0.345 0.0225" rgba="0.45 0.45 0.45 1" />
+      <geom name="obstacle_full4_16_door_bottom_z_pos" type="box" pos="0 0 0.135" size="0.0225 0.345 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_16_door_bottom_x_pos" type="box" pos="0.0225 0 0.1125" size="0.005 0.345 0.0225" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_16_door_bottom_x_neg" type="box" pos="-0.0225 0 0.1125" size="0.005 0.345 0.0225" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_16_door_bottom_y_pos" type="box" pos="0 0.345 0.1125" size="0.0225 0.005 0.0225" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+      <geom name="obstacle_full4_16_door_bottom_y_neg" type="box" pos="0 -0.345 0.1125" size="0.0225 0.005 0.0225" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    </body>
+  </worldbody>
+</mujoco>

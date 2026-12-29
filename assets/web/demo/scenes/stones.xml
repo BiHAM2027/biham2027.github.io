@@ -1,0 +1,95 @@
+<mujoco model="g1_29dof scene">
+  <include file="robot.xml" />
+  <statistic center="0 0 0.5" extent="2.0" />
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0" />
+    <rgba haze="0.15 0.25 0.35 1" />
+    <global azimuth="-130" elevation="-20" />
+  </visual>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072" />
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" markrgb="0.8 0.8 0.8" width="300" height="300" />
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2" />
+  </asset>
+  <worldbody>
+    <light pos="0 0 1.5" dir="0 0 -1" directional="true" />
+    <geom name="floor" size="0 0 0.05" type="plane" material="groundplane" />
+    <site name="com_marker" pos="0.1 0 0" size="0.05" rgba="1 0 0 1" type="sphere" />
+    <site name="left_hand_marker" pos="0.1 0 0" size="0.025" rgba="0 1 0 1" type="sphere" />
+    <site name="right_hand_marker" pos="0.1 0 0" size="0.025" rgba="0 1 0 1" type="sphere" />
+    <site name="left_foot_marker" pos="0.1 0 0" size="0.025" rgba="1 0 0 1" type="sphere" />
+    <site name="right_foot_marker" pos="0.1 0 0" size="0.025" rgba="1 0 0 1" type="sphere" />
+    <camera name="global_view" pos="2.910 -5.040 3.860" xyaxes="0.866 0.500 0.000 -0.250 0.433 0.866" />
+    <geom name="obstacle_floor_0_z_pos" type="box" pos="-0.11 -0.4225 0.002" size="0.69 0.0775 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_1_z_pos" type="box" pos="-0.11 -0.2 0.002" size="0.69 0.145 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_2_z_pos" type="box" pos="-0.11 0 0.002" size="0.69 0.055 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_3_z_pos" type="box" pos="-0.11 0.2 0.002" size="0.69 0.145 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_4_z_pos" type="box" pos="-0.11 0.4225 0.002" size="0.69 0.0775 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_5_z_pos" type="box" pos="1.725 -0.4225 0.002" size="0.105 0.0775 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_6_z_pos" type="box" pos="1.725 -0.2 0.002" size="0.105 0.145 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_7_z_pos" type="box" pos="1.725 0 0.002" size="0.105 0.055 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_8_z_pos" type="box" pos="1.725 0.4225 0.002" size="0.105 0.0775 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_9_z_pos" type="box" pos="1.85 -0.4225 0.002" size="0.02 0.0775 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_10_z_pos" type="box" pos="1.85 0 0.002" size="0.02 0.055 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_11_z_pos" type="box" pos="1.85 0.4225 0.002" size="0.02 0.0775 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_12_z_pos" type="box" pos="1.975 -0.4225 0.002" size="0.105 0.0775 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_13_z_pos" type="box" pos="1.975 0 0.002" size="0.105 0.055 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_14_z_pos" type="box" pos="1.975 0.2 0.002" size="0.105 0.145 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_15_z_pos" type="box" pos="1.975 0.4225 0.002" size="0.105 0.0775 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_16_z_pos" type="box" pos="2.1 -0.4225 0.002" size="0.02 0.0775 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_17_z_pos" type="box" pos="2.1 0 0.002" size="0.02 0.055 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_18_z_pos" type="box" pos="2.1 0.4225 0.002" size="0.02 0.0775 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_19_z_pos" type="box" pos="2.225 -0.4225 0.002" size="0.105 0.0775 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_20_z_pos" type="box" pos="2.225 -0.2 0.002" size="0.105 0.145 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_21_z_pos" type="box" pos="2.225 0 0.002" size="0.105 0.055 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_22_z_pos" type="box" pos="2.225 0.4225 0.002" size="0.105 0.0775 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_23_z_pos" type="box" pos="2.35 -0.4225 0.002" size="0.02 0.0775 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_24_z_pos" type="box" pos="2.35 0 0.002" size="0.02 0.055 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_25_z_pos" type="box" pos="2.35 0.4225 0.002" size="0.02 0.0775 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_26_z_pos" type="box" pos="2.475 -0.4225 0.002" size="0.105 0.0775 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_27_z_pos" type="box" pos="2.475 0 0.002" size="0.105 0.055 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_28_z_pos" type="box" pos="2.475 0.2 0.002" size="0.105 0.145 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_29_z_pos" type="box" pos="2.475 0.4225 0.002" size="0.105 0.0775 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_30_z_pos" type="box" pos="4.26 -0.4225 0.002" size="0.64 0.0775 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_31_z_pos" type="box" pos="4.26 -0.2 0.002" size="0.64 0.145 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_32_z_pos" type="box" pos="4.26 0 0.002" size="0.64 0.055 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_33_z_pos" type="box" pos="4.26 0.2 0.002" size="0.64 0.145 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_floor_34_z_pos" type="box" pos="4.26 0.4225 0.002" size="0.64 0.0775 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_dyn_0_platform" type="box" pos="1.1 0 0.25" size="0.5 0.5 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_dyn_0_platform_z_pos" type="box" pos="1.1 0 0.5" size="0.5 0.5 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_dyn_0_platform_y_pos" type="box" pos="1.1 0.5 0.25" size="0.5 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_dyn_0_platform_y_neg" type="box" pos="1.1 -0.5 0.25" size="0.5 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_dyn_0_platform_x_neg" type="box" pos="0.6 0 0.25" size="0.005 0.5 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_dyn_0_platform_x_pos" type="box" pos="1.6 0 0.25" size="0.005 0.5 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_dyn_1_stones_zigzag_0" type="box" pos="1.725 0.2 0.25" size="0.125 0.125 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_dyn_1_stones_zigzag_0_z_pos" type="box" pos="1.725 0.2 0.5" size="0.125 0.125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_dyn_1_stones_zigzag_0_x_neg" type="box" pos="1.6 0.2 0.25" size="0.005 0.125 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_dyn_1_stones_zigzag_0_x_pos" type="box" pos="1.85 0.2 0.25" size="0.005 0.125 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_dyn_1_stones_zigzag_0_y_pos" type="box" pos="1.725 0.325 0.25" size="0.125 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_dyn_1_stones_zigzag_0_y_neg" type="box" pos="1.725 0.075 0.25" size="0.125 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_dyn_1_stones_zigzag_1" type="box" pos="1.975 -0.2 0.25" size="0.125 0.125 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_dyn_1_stones_zigzag_1_z_pos" type="box" pos="1.975 -0.2 0.5" size="0.125 0.125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_dyn_1_stones_zigzag_1_x_neg" type="box" pos="1.85 -0.2 0.25" size="0.005 0.125 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_dyn_1_stones_zigzag_1_x_pos" type="box" pos="2.1 -0.2 0.25" size="0.005 0.125 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_dyn_1_stones_zigzag_1_y_pos" type="box" pos="1.975 -0.075 0.25" size="0.125 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_dyn_1_stones_zigzag_1_y_neg" type="box" pos="1.975 -0.325 0.25" size="0.125 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_dyn_1_stones_zigzag_2" type="box" pos="2.225 0.2 0.25" size="0.125 0.125 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_dyn_1_stones_zigzag_2_z_pos" type="box" pos="2.225 0.2 0.5" size="0.125 0.125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_dyn_1_stones_zigzag_2_x_neg" type="box" pos="2.1 0.2 0.25" size="0.005 0.125 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_dyn_1_stones_zigzag_2_x_pos" type="box" pos="2.35 0.2 0.25" size="0.005 0.125 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_dyn_1_stones_zigzag_2_y_pos" type="box" pos="2.225 0.325 0.25" size="0.125 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_dyn_1_stones_zigzag_2_y_neg" type="box" pos="2.225 0.075 0.25" size="0.125 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_dyn_1_stones_zigzag_3" type="box" pos="2.475 -0.2 0.25" size="0.125 0.125 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_dyn_1_stones_zigzag_3_z_pos" type="box" pos="2.475 -0.2 0.5" size="0.125 0.125 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_dyn_1_stones_zigzag_3_x_neg" type="box" pos="2.35 -0.2 0.25" size="0.005 0.125 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_dyn_1_stones_zigzag_3_x_pos" type="box" pos="2.6 -0.2 0.25" size="0.005 0.125 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_dyn_1_stones_zigzag_3_y_pos" type="box" pos="2.475 -0.075 0.25" size="0.125 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_dyn_1_stones_zigzag_3_y_neg" type="box" pos="2.475 -0.325 0.25" size="0.125 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="collision_dyn_2_platform" type="box" pos="3.1 0 0.25" size="0.5 0.5 0.25" rgba="0.45 0.45 0.45 1" />
+    <geom name="obstacle_dyn_2_platform_z_pos" type="box" pos="3.1 0 0.5" size="0.5 0.5 0.005" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_dyn_2_platform_y_pos" type="box" pos="3.1 0.5 0.25" size="0.5 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_dyn_2_platform_y_neg" type="box" pos="3.1 -0.5 0.25" size="0.5 0.005 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_dyn_2_platform_x_neg" type="box" pos="2.6 0 0.25" size="0.005 0.5 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+    <geom name="obstacle_dyn_2_platform_x_pos" type="box" pos="3.6 0 0.25" size="0.005 0.5 0.25" rgba="0.9 0.25 0.15 1" contype="0" conaffinity="0" group="1" density="0" />
+  </worldbody>
+</mujoco>

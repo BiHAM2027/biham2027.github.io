@@ -1,0 +1,15 @@
+{
+  "meshes": [
+    {
+      "id": 38,
+      "name": "terrain_wedge_1",
+      "vertex_offset_bytes": 0,
+      "vertex_count": 6,
+      "face_offset_bytes": 72,
+      "face_count": 4
+    }
+  ],
+  "source": "MuJoCo 3.10.0 compiled geometry, compatible with existing render-meshes.json format; merge by mesh name.",
+  "base_mesh_count": 38,
+  "bin": "extra-render-meshes.bin"
+}
